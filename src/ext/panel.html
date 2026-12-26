@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blurt</title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <header>
+      <img src="./icons/icon-48.png" width="32" height="32" alt="" />
+      <h1>Blurt</h1>
+    </header>
+    <p id="status" class="status">Starting…</p>
+    <p id="text" class="text" hidden></p>
+    <p class="hint">Keep this panel open while you dictate in this window. Firefox lets an add-on use the microphone only from a panel you can see. The Blurt icon in the toolbar shows and hides it.</p>
+    <button id="settings" type="button">Settings</button>
+    <script type="module" src="./panel.ts"></script>
+  </body>
+</html>

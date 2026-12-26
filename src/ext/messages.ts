@@ -14,6 +14,11 @@ export type Request =
   | { type: 'cancel' }
   /** Is everything in place for dictation? Used by the settings page. */
   | { type: 'status' }
+  /**
+   * Can the host itself open the microphone? Asked by the settings page after the microphone was
+   * allowed there, because the host is a different, hidden page and cannot ask the user anything.
+   */
+  | { type: 'check-microphone' }
   /** Forget the loaded model (it was deleted or another one was chosen). */
   | { type: 'reload' }
   | { type: 'open-settings' };
@@ -25,6 +30,11 @@ export interface ToHost {
   /** Tab and frame of the page that asked, so that only it can stop its own recording. */
   owner: string;
   wishes: Wishes;
+  /**
+   * Browser window of the page that asked. In Firefox every window has its own host (the side
+   * panel), and only the one in the same window may answer.
+   */
+  window?: number;
 }
 
 /**
@@ -45,8 +55,8 @@ export type Problem =
   | 'mic-busy'
   /** Another tab is recording. */
   | 'busy'
-  /** This browser does not give extension pages what the engine needs. */
-  | 'unsupported'
+  /** Firefox: the side panel, which holds microphone and model, is not open in this window. */
+  | 'no-panel'
   | 'failed';
 
 export type Answer =

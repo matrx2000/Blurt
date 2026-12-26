@@ -325,7 +325,7 @@ function hideNote(): void {
 }
 
 function showProblem(answer: Extract<Answer, { ok: false }>): void {
-  const settingsHelp = ['no-model', 'mic-denied', 'mic-missing', 'unsupported'].includes(answer.problem);
+  const settingsHelp = ['no-model', 'mic-denied', 'mic-missing'].includes(answer.problem);
   say(answer.message, settingsHelp ? { label: 'Open settings', run: () => void ask({ type: 'open-settings' }) } : undefined);
 }
 

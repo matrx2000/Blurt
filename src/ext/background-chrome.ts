@@ -31,7 +31,7 @@ async function ensureHost(): Promise<void> {
 }
 
 route({
-  async ask(request: Request, owner: string, wishes: Wishes): Promise<Answer> {
+  async ask(request: Request, owner: string, wishes: Wishes, _window: number | undefined): Promise<Answer> {
     // Nothing to cancel or reload if the host was never started.
     if ((request.type === 'cancel' || request.type === 'reload') && !(await hostExists())) return { ok: true };
     await ensureHost();

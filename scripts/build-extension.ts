@@ -29,7 +29,7 @@ for (const browser of ['chrome', 'firefox'] as const) {
   fs.rmSync(out, { recursive: true, force: true });
 
   // The pages: settings, and the page that holds microphone and model (Chrome: hidden "offscreen"
-  // page; Firefox: the background page).
+  // page; Firefox: the side panel).
   await build({
     configFile: false,
     root: source,
@@ -43,7 +43,7 @@ for (const browser of ['chrome', 'firefox'] as const) {
       emptyOutDir: true,
       target: 'es2023',
       rollupOptions: {
-        input: [path.join(source, 'options.html'), path.join(source, browser === 'chrome' ? 'host.html' : 'background.html')],
+        input: [path.join(source, 'options.html'), path.join(source, browser === 'chrome' ? 'host.html' : 'panel.html')],
         onwarn(warning, warn) {
           // The engine also carries code for Node; the browser build leaves it out, which is right.
           if (/externalized for browser compatibility/.test(warning.message)) return;
@@ -54,8 +54,7 @@ for (const browser of ['chrome', 'firefox'] as const) {
   });
 
   // Scripts the browser wants as one plain file each.
-  const single = [['content', 'content.ts']];
-  if (browser === 'chrome') single.push(['background', 'background-chrome.ts']);
+  const single = [['content', 'content.ts'], ['background', `background-${browser}.ts`]];
   for (const [name, entry] of single) {
     await build({
       configFile: false,
@@ -87,7 +86,7 @@ function manifest(browser: Browser): Record<string, unknown> {
     version,
     description: 'Hold, speak, release: your words are typed into the text field. Speech is turned into text on your computer; nothing is sent anywhere.',
     icons: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' },
-    action: { default_title: 'Blurt settings', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' } },
+    action: { default_title: browser === 'chrome' ? 'Blurt settings' : 'Show or hide the Blurt panel', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' } },
     options_ui: { page: 'options.html', open_in_tab: true },
     // The button and the hotkeys must be there on whatever page has a text field.
     content_scripts: [{ matches: ['<all_urls>'], js: ['content.js'], all_frames: true, match_about_blank: true, run_at: 'document_idle' }],
@@ -110,8 +109,17 @@ function manifest(browser: Browser): Record<string, unknown> {
   }
   return {
     ...common,
-    background: { page: 'background.html' },
+    background: { scripts: ['background.js'] },
     permissions: ['storage'],
+    // Holds microphone and model. Firefox gives an add-on the microphone only in a visible panel.
+    sidebar_action: {
+      default_panel: 'panel.html',
+      default_title: 'Blurt',
+      default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },
+      open_at_install: true,
+    },
+    // Lets you give the panel a key of your own under "Manage Extension Shortcuts"; none is set here.
+    commands: { _execute_sidebar_action: { description: 'Show or hide the Blurt panel' } },
     browser_specific_settings: {
       gecko: { id: 'blurt@local-dictation', strict_min_version: '128.0', data_collection_permissions: { required: ['none'] } },
     },

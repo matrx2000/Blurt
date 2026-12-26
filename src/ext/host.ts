@@ -1,7 +1,8 @@
 /**
  * The host: the one place that holds the microphone, the audio pipeline and the speech model. In
- * Chrome it lives in a hidden "offscreen" page, in Firefox in the background page. The model stays
- * loaded between dictations.
+ * Chrome it lives in a hidden "offscreen" page. Firefox has no such page and lets an add-on open the
+ * microphone only from something visible, so there it lives in the side panel (panel.ts). The model
+ * stays loaded between dictations.
  *
  * It keeps the only state that matters (who is recording); the background script keeps none.
  */
@@ -40,6 +41,8 @@ export async function handle(request: Request, from: string, wishes: Wishes): Pr
         await engine?.dispose();
         engine = undefined;
         return { ok: true };
+      case 'check-microphone':
+        return owner !== null ? { ok: true } : await checkMicrophone();
       case 'status':
         void warm(wishes);
         return { ok: true, status: { threads: crossOriginIsolated, loaded: engine?.info ? engine.model : null, recording: owner !== null } };
@@ -132,6 +135,17 @@ function engineFor(model: WorkerEngine['model']): WorkerEngine {
     },
   );
   return next;
+}
+
+/** Opens the microphone for a moment, from this page, to see whether the browser lets it. */
+async function checkMicrophone(): Promise<Answer> {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    for (const track of stream.getTracks()) track.stop();
+    return { ok: true };
+  } catch (error) {
+    return microphoneProblem(error);
+  }
 }
 
 function microphoneProblem(error: unknown): Answer {

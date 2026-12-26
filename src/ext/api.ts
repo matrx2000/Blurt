@@ -5,7 +5,7 @@
  */
 
 export interface Sender {
-  tab?: { id?: number };
+  tab?: { id?: number; windowId?: number };
   frameId?: number;
   url?: string;
 }
@@ -39,6 +39,9 @@ interface ExtensionApi {
     };
   };
   action?: { onClicked: { addListener(listener: () => void): void } };
+  /** Firefox only: the extension's panel at the side of the browser window. */
+  sidebarAction?: { toggle(): Promise<void> };
+  windows?: { getCurrent(): Promise<{ id?: number }> };
   tabs?: { onRemoved: { addListener(listener: (tabId: number) => void): void } };
   /** Chrome only: a hidden page that may use the microphone and run workers. */
   offscreen?: {

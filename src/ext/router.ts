@@ -8,8 +8,11 @@ import { loadSettings } from './settings.ts';
 
 /** How a request reaches the host; differs between Chrome (offscreen page) and Firefox (same page). */
 export interface HostLink {
-  ask(request: Request, owner: string, wishes: Wishes): Promise<Answer>;
+  /** `window` is the browser window of the page that asked, where known. */
+  ask(request: Request, owner: string, wishes: Wishes, window: number | undefined): Promise<Answer>;
   tabGone(tabId: number): void;
+  /** What a click on the toolbar icon does, if not "open the settings". */
+  iconClicked?(): void;
 }
 
 export function route(host: HostLink): void {
@@ -23,7 +26,7 @@ export function route(host: HostLink): void {
       return undefined;
     }
     loadSettings()
-      .then((settings) => host.ask(request, ownerOf(sender), { model: settings.model, microphone: settings.microphone }))
+      .then((settings) => host.ask(request, ownerOf(sender), { model: settings.model, microphone: settings.microphone }, sender.tab?.windowId))
       .catch((error: unknown): Answer => failure('failed', error instanceof Error ? error.message : String(error)))
       .then(respond);
     return true; // the answer comes later
@@ -32,7 +35,7 @@ export function route(host: HostLink): void {
   api.runtime.onInstalled.addListener((details) => {
     if (details.reason === 'install') void api.runtime.openOptionsPage();
   });
-  api.action?.onClicked.addListener(() => void api.runtime.openOptionsPage());
+  api.action?.onClicked.addListener(() => (host.iconClicked ? host.iconClicked() : void api.runtime.openOptionsPage()));
   api.tabs?.onRemoved.addListener((tabId) => host.tabGone(tabId));
 }
 

@@ -48,19 +48,35 @@ void checkSupport();
 micAllow.addEventListener('click', () => void showMicrophone(true));
 micDevice.addEventListener('change', () => void saveSettings({ microphone: micDevice.value }));
 
-async function showMicrophone(request: boolean): Promise<void> {
-  let allowed = false;
+/** True when the browser has the microphone permission on record for this extension (not just for this tab). */
+async function microphoneRemembered(): Promise<boolean> {
   try {
-    const state = await navigator.permissions.query({ name: 'microphone' as PermissionName });
-    allowed = state.state === 'granted';
+    return (await navigator.permissions.query({ name: 'microphone' as PermissionName })).state === 'granted';
   } catch {
     // This browser does not answer the question; only asking for the microphone will tell.
+    return false;
   }
+}
+
+async function showMicrophone(request: boolean): Promise<void> {
+  let allowed = await microphoneRemembered();
   if (!allowed && request) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       for (const track of stream.getTracks()) track.stop();
-      allowed = true;
+      // Recording happens in a hidden page of the extension, not in this tab. Chrome and Edge keep
+      // the permission for the whole extension. Firefox, unless told to remember, gives it to this
+      // tab only, and the hidden page cannot ask. So: is it on record, or can the hidden page open
+      // the microphone?
+      allowed = (await microphoneRemembered()) || (await ask({ type: 'check-microphone' })).ok;
+      if (!allowed) {
+        state(
+          micState,
+          'The browser allowed the microphone for this tab only, but Blurt records from another part of the add-on. Reload this page (F5), press the button again, and leave "Remember this decision" ticked in the browser\'s question when you allow.',
+          'problem',
+        );
+        return;
+      }
     } catch (error) {
       const name = error instanceof DOMException ? error.name : '';
       state(micState, name === 'NotFoundError' ? 'No microphone was found on this computer.' : 'The microphone was not allowed. Use the browser\'s site settings for this page to allow it, then press the button again.', 'problem');
@@ -165,13 +181,19 @@ async function erase(model: ModelInfo): Promise<void> {
   await showModels();
 }
 
+/** Tells what is special about this browser (Firefox), and whether its side panel is open. */
 async function checkSupport(): Promise<void> {
   const answer = await ask({ type: 'status' });
-  if (answer.ok && answer.status && !answer.status.threads) {
-    // Firefox: the engine works, but on one processor thread only.
+  if (!answer.ok && answer.problem === 'no-panel') {
+    blocker.hidden = false;
+    blocker.className = 'problem';
+    blocker.textContent = "Blurt's side panel is closed in this window. In Firefox it must be open while you dictate, because Firefox lets an add-on use the microphone only from a panel you can see. Click the Blurt icon in the toolbar to open it.";
+    // Look again shortly: the notice should go once the panel is open.
+    setTimeout(() => void checkSupport(), 2000);
+  } else if (answer.ok && answer.status && !answer.status.threads) {
     blocker.hidden = false;
     blocker.className = 'note';
-    blocker.textContent = 'In this browser the speech engine can use only one processor thread (extensions may not share memory between threads here), so the text takes longer to appear after you stop speaking. The Base model is the quickest one in this browser.';
+    blocker.textContent = "Two things are different in Firefox. Blurt's side panel must stay open in the window you dictate in (the Blurt icon in the toolbar shows and hides it). And the speech engine can use only one processor thread here, so the text takes longer to appear after you stop speaking; the Base model is the quickest one in this browser.";
   }
 }
 
