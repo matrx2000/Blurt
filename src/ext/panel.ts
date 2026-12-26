@@ -41,7 +41,7 @@ async function start(): Promise<void> {
   mine = (await api.windows?.getCurrent())?.id;
   const settings = await loadSettings();
   // Load the model now, so the first dictation does not have to wait for it.
-  await warm({ model: settings.model, microphone: settings.microphone });
+  await warm({ model: settings.model, microphone: settings.microphone, words: settings.words });
   show(`Ready (${modelById(settings.model).label}).`, '');
 }
 

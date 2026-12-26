@@ -10,6 +10,7 @@ import {
 import { paragraphs, pauseSoFar, plain } from './lines.ts';
 import { verifyFile } from './models.ts';
 import { SAMPLE_RATE, type FileLoader, type ModelInfo, type PassStats, type SpeechEngine } from './types.ts';
+import { takesWords } from './words.ts';
 
 export interface MoonshineOptions {
   /** Called with the text so far each time the engine has looked at new audio. */
@@ -65,6 +66,10 @@ export class MoonshineEngine implements SpeechEngine {
   private streamSamples = 0;
   /** The most recent audio, at most CARRY_OVER_SECONDS of it. */
   private recent: Float32Array[] = [];
+  /** Words the model is to prefer (see words.ts). */
+  private words: string[] = [];
+  /** The list the engine has now, joined; empty when it has none. */
+  private wordsGiven = '';
 
   constructor(model: ModelInfo, loadFile: FileLoader, options: MoonshineOptions = {}) {
     this.model = model;
@@ -100,7 +105,17 @@ export class MoonshineEngine implements SpeechEngine {
       ...(this.options.module ? { moduleOptions: this.options.module } : {}),
     });
     this.stream = this.newStream();
+    this.giveWords();
     onProgress(1);
+  }
+
+  /**
+   * Names and terms to prefer, as the user wants them written. Holds from the next recording on, and
+   * may be set before the model is loaded. A model that cannot do this (Base) goes on without.
+   */
+  setWords(words: readonly string[]): void {
+    this.words = [...words];
+    this.giveWords();
   }
 
   start(long = false): void {
@@ -228,6 +243,14 @@ export class MoonshineEngine implements SpeechEngine {
       fresh.addAudio(pcm, SAMPLE_RATE);
       this.streamSamples += pcm.length;
     }
+  }
+
+  private giveWords(): void {
+    const list = this.words.join(',');
+    if (!this.transcriber || list === this.wordsGiven || !takesWords(this.model.id)) return;
+    // An empty list switches the preference off again.
+    this.transcriber.setKeyterms(this.words);
+    this.wordsGiven = list;
   }
 
   private pass(stream: Stream): Transcript {

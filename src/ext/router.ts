@@ -26,7 +26,7 @@ export function route(host: HostLink): void {
       return undefined;
     }
     loadSettings()
-      .then((settings) => host.ask(request, ownerOf(sender), { model: settings.model, microphone: settings.microphone }, sender.tab?.windowId))
+      .then((settings) => host.ask(request, ownerOf(sender), { model: settings.model, microphone: settings.microphone, words: settings.words }, sender.tab?.windowId))
       .catch((error: unknown): Answer => failure('failed', error instanceof Error ? error.message : String(error)))
       .then(respond);
     return true; // the answer comes later

@@ -66,7 +66,7 @@ export async function handle(request: Request, from: string, wishes: Wishes): Pr
 /** Loads the chosen model ahead of the first press, if it is downloaded and can run here. */
 export async function warm(wishes: Wishes): Promise<void> {
   if (owner !== null || opening) return;
-  if (await isStored(modelById(wishes.model))) engineFor(wishes.model);
+  if (await isStored(modelById(wishes.model))) engineFor(wishes.model).setWords(wishes.words ?? []);
 }
 
 /** Called when a tab closes: a recording it owned must not stay on. */
@@ -96,6 +96,8 @@ async function start(from: string, wishes: Wishes, diary: boolean): Promise<Answ
       current.listenTo(channel.port2, rate);
       wired.add(current);
     }
+    // Before the recording begins: the list holds from the next recording on.
+    current.setWords(wishes.words ?? []);
     current.start(diary);
     try {
       await microphone.start(wishes.microphone);

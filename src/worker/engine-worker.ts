@@ -24,6 +24,8 @@ let engine: MoonshineEngine | undefined;
 let resampler: Resampler | undefined;
 /** A recording that began before the model was loaded: its audio is kept here until then. */
 let early: { audio: Float32Array[]; ended: boolean; long: boolean } | undefined;
+/** The user's words, kept here so that a model loaded later gets them too. */
+let words: string[] = [];
 
 scope.onmessage = (event) => {
   const message = event.data;
@@ -49,6 +51,10 @@ scope.onmessage = (event) => {
       case 'cancel':
         early = undefined;
         engine?.cancel();
+        break;
+      case 'words':
+        words = message.words;
+        engine?.setWords(words);
         break;
     }
   } catch (error) {
@@ -89,6 +95,7 @@ async function load(model: ModelInfo, threads: number | undefined, interval: num
     },
     { updateInterval: pace, onPartial: (text) => scope.postMessage({ type: 'partial', text }) },
   );
+  next.setWords(words);
   await next.load((fraction) => scope.postMessage({ type: 'progress', fraction }));
   engine = next;
   scope.postMessage({

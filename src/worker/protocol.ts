@@ -16,7 +16,9 @@ export type ToWorker =
   /** Microphone audio will arrive on this port, straight from the audio thread, at this rate. */
   | { type: 'source'; port: MessagePort; sampleRate: number }
   | { type: 'stop' }
-  | { type: 'cancel' };
+  | { type: 'cancel' }
+  /** Names and terms the model is to prefer, from the next recording on. */
+  | { type: 'words'; words: string[] };
 
 /** Messages on the port between the audio thread and the speech worker. */
 export type FromCapture = { type: 'audio'; pcm: Float32Array } | { type: 'end' };

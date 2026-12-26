@@ -15,7 +15,9 @@
  *
  * The other add-on must have the microphone permission itself: Firefox decides by the page around
  * the frame, not by the frame (measured, Firefox 162). When it is missing the frame says so
- * ('mic-permission'), the other add-on asks the user, and then sends 'allowed'.
+ * ('mic-permission') and the other add-on asks the user. It should ask on a page of its own in a
+ * tab: asked from a side panel, Firefox's question did not reach the user. It may send 'allowed'
+ * afterwards; the frame looks at the permission again at every press anyway.
  */
 import type { Hotkey } from './hotkey.ts';
 import type { Problem } from './messages.ts';

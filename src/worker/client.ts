@@ -33,6 +33,8 @@ export class WorkerEngine implements SpeechEngine {
   private onProgress: ((fraction: number) => void) | undefined;
   private loading: Waiting<void> | undefined;
   private finishing: Waiting<string> | undefined;
+  /** The list of words last sent to the worker, joined. */
+  private wordsSent = '';
 
   constructor(model: ModelId, options: WorkerEngineOptions = {}) {
     this.model = model;
@@ -63,6 +65,14 @@ export class WorkerEngine implements SpeechEngine {
     const final = this.final();
     this.send({ type: 'stop' });
     return final;
+  }
+
+  /** Names and terms the model is to prefer, from the next recording on. Sent only when the list changed. */
+  setWords(words: readonly string[]): void {
+    const list = words.join(',');
+    if (list === this.wordsSent) return;
+    this.wordsSent = list;
+    this.send({ type: 'words', words: [...words] });
   }
 
   cancel(): void {

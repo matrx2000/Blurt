@@ -1,4 +1,5 @@
 import type { ModelId } from '../engine/types.ts';
+import { readWords } from '../engine/words.ts';
 import { api } from './api.ts';
 import { hotkey, type Hotkey } from './hotkey.ts';
 
@@ -22,6 +23,8 @@ export interface Settings {
   offSites: string[];
   /** Device id of the microphone to use; empty for the system's default. */
   microphone: string;
+  /** "My words": names and terms the speech model is to prefer, written as they should appear. */
+  words: string[];
 }
 
 export const DEFAULTS: Settings = {
@@ -32,6 +35,7 @@ export const DEFAULTS: Settings = {
   buttonsKey: hotkey('F8', { shift: true }),
   offSites: [],
   microphone: '',
+  words: [],
 };
 
 /** One finished dictation, kept for the "last dictations" table on the settings page. */
@@ -54,7 +58,8 @@ const KEPT_RUNS = 30;
 
 export async function loadSettings(): Promise<Settings> {
   const stored = (await api.storage.local.get(SETTINGS_KEY))[SETTINGS_KEY];
-  return { ...DEFAULTS, ...(typeof stored === 'object' && stored !== null ? (stored as Partial<Settings>) : {}) };
+  const settings = { ...DEFAULTS, ...(typeof stored === 'object' && stored !== null ? (stored as Partial<Settings>) : {}) };
+  return { ...settings, words: readWords(Array.isArray(settings.words) ? settings.words : []) };
 }
 
 export async function saveSettings(change: Partial<Settings>): Promise<Settings> {

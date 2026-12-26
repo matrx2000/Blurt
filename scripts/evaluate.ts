@@ -3,7 +3,7 @@
  *
  *   npm run evaluate -- [--dir eval/recordings] [--models base,medium-streaming,small-streaming]
  *                       [--threads 4] [--pace real|fast] [--interval 0.5] [--release-after 0.15]
- *                       [--set name=value …] [--name my-run]
+ *                       [--set name=value …] [--words "Croatia,Zagreb"] [--name my-run]
  *
  * The folder holds WAV files; next to each one a .txt file with the same name holds what was said.
  * A WAV file without a .txt is timed but not scored.
@@ -21,6 +21,9 @@
  * --set passes a setting to the engine as it is (may be repeated), for example
  * --set decode_incomplete_lines=false.
  *
+ * --words gives the engine a list of names and terms to prefer, the way the extension's "My words"
+ * does, to see what such a list gains and what it costs on other recordings.
+ *
  * --threads limits how many processor threads the engine may use, to get a rough idea of a smaller
  * machine. It is a limit on this machine, not a measurement of another one.
  *
@@ -36,6 +39,7 @@ import { trimEnd } from '../src/audio/silence.ts';
 import { readWav } from '../src/audio/wav.ts';
 import { MODELS, modelById } from '../src/engine/models.ts';
 import { SAMPLE_RATE, type ModelInfo } from '../src/engine/types.ts';
+import { readWords } from '../src/engine/words.ts';
 import { describeError, errorRate, median, percentile, score, type Score } from '../src/eval/wer.ts';
 
 interface Take {
@@ -70,6 +74,7 @@ const { values } = parseArgs({
     interval: { type: 'string', default: '0.5' },
     'release-after': { type: 'string', default: '0.15' },
     set: { type: 'string', multiple: true, default: [] },
+    words: { type: 'string', default: '' },
     name: { type: 'string' },
     child: { type: 'string' },
     json: { type: 'string' },
@@ -114,6 +119,7 @@ function runAll(): void {
     const args = [import.meta.filename, '--child', model.id, '--json', jsonPath, '--dir', folder, '--pace', pace, '--interval', String(interval), '--release-after', values['release-after']];
     if (threads) args.push('--threads', String(threads));
     for (const pair of values.set) args.push('--set', pair);
+    if (values.words) args.push('--words', values.words);
     const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
     if (result.status !== 0) {
       console.error(`${model.label} failed (exit code ${result.status}).`);
@@ -143,8 +149,11 @@ async function runOne(model: ModelInfo, jsonPath: string): Promise<void> {
     { updateInterval: interval, settings },
   );
 
+  const words = readWords(values.words);
+  engine.setWords(words);
+
   const recordings = listRecordings();
-  console.error(`\n${model.label}: loading…`);
+  console.error(`\n${model.label}: loading…${words.length ? ` (preferring ${words.length} words)` : ''}`);
   const loadStarted = performance.now();
   await engine.load(() => {});
   const loadMs = performance.now() - loadStarted;

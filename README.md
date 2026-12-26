@@ -19,7 +19,8 @@ and the last checks belong to Phase 3.
 - `Shift+F8` shows or hides the buttons on all pages.
 
 Both keys can be changed or removed in the settings. There you also choose between hold, click, or
-both; pick the microphone and the model; and list sites where Blurt should stay off. In Chrome and
+both; pick the microphone and the model; list words Blurt should prefer ("My words", below); and list
+sites where Blurt should stay off. In Chrome and
 Edge the Blurt icon in the toolbar opens the settings.
 
 **In Firefox, Blurt has a side panel, and it must be open** in the window you dictate in. The Blurt
@@ -32,9 +33,24 @@ add-on's pages, and Firefox shows one side panel per window, so Blurt's panel is
 SiteJanitor's is open. For that, SiteJanitor shows a small page of Blurt's inside its own panel:
 the same microphone button, on whichever text box of the panel has the cursor, with the same keys.
 While SiteJanitor's panel is open, that button also does the listening for web pages in the window,
-so dictation carries on everywhere. The first time, Firefox asks whether *SiteJanitor* may use the
-microphone: allow it and leave "Remember this decision" ticked (why: see "What was measured"). The
+so dictation carries on everywhere. The first time, SiteJanitor opens a page of its own in a tab
+where Firefox asks whether *SiteJanitor* may use the microphone: allow it and leave "Remember this
+decision" ticked (why: see "What was measured"). The
 speech model is loaded at the first press there, not when the panel opens.
+
+**My words: names and terms Blurt gets wrong.** If Blurt keeps writing "Creation" when you say
+"Croatia", open the settings and put the word into **My words**, one word or name per line, written
+the way you want it (`Croatia`, `Zagreb`, a colleague's name, a product). From your next dictation
+on, the speech model prefers these words when it hears something like them. Nothing is replaced
+afterwards and nothing is retrained: the model is leaned towards the list while it listens.
+
+- Up to 100 entries of up to 60 characters. Keep the list short: the model's makers write that a
+  long list costs accuracy on all the words that are not in it.
+- The spelling and capitals you type are the ones you get.
+- Only the two **Streaming** models can do this. With the Base model the list is ignored, and the
+  settings say so.
+- It helps with words the model hardly knows, and less with a word it knows well but hears as
+  another common word. What it did in tests is under "What was measured".
 
 Recording always ends when you leave the field, switch tab or window, or after two minutes. Text is
 never put into password fields, never into a different field than the one you were in (if that one
@@ -200,7 +216,9 @@ button page is shown there in a frame. What was found:
 
 So SiteJanitor asks for the microphone once ("Allow SiteJanitor to use your microphone?",
 "Remember this decision" is ticked) and lets go of it at once; the listening happens in Blurt's
-frame. The frame never asks for the microphone before the permission is on record, because that
+frame. It asks on a page of its own in a tab: asked from its side panel, the question appeared in
+the test browser while a SiteJanitor page was the tab in front, but not for a person with an
+ordinary website in front, where the button only blinked. The frame never asks for the microphone before the permission is on record, because that
 request would hang.
 
 Tried there, with a recording in place of Firefox's stand-in microphone (which is only a tone):
@@ -214,6 +232,37 @@ after 9 to 18 ms. Not tried there: a real voice.
 
 Also tried: a website with the button page in a frame, and an add-on that is not on Blurt's list.
 Neither got the page to load, and the add-on got no answer from Blurt.
+
+### My words
+
+The engine has a call for this (`setKeyterms` in `@moonshine-ai/moonshine-wasm` 0.1.6, documented
+there for the streaming models only); Blurt hands it the list before each recording. Measured on
+this desktop with `npm run evaluate -- --words …`, on recordings made with Windows' two built-in
+voices, so **not with a person's voice**:
+
+| Recordings | Model | Without the list | With the list |
+|---|---|---|---|
+| 6 sentences with names the model hardly knows (Dnevnik, Poslovni, Jutarnji, Ollama, Qwen, Zagreb, Dubrovnik, Rijeka), 50 words | Small Streaming | 26.0 % wrong (13 words) | 10.0 % (5 words) |
+| the same | Medium Streaming | 10.0 % (5 words) | 2.0 % (1 word) |
+| the 12 ordinary phrases in `eval/smoke`, 151 words, with the same nine-word list | Small Streaming | 2.0 % (3 words) | 2.0 % (3 words) |
+
+Examples (Small Streaming): "The portals are Dean Ebnic. Passe-loveny and Jutarnjie." became "The
+portals are Dnevnik, Poslovni and Jutarnji."; "Ask Alameda to load the Quinn model" stayed wrong
+("Ask Alameda to load the QUIN model."), while Medium Streaming with the list wrote "Ask Ollama to
+load the Qwen model". The wait after letting go did not change measurably. The list of nine words
+did not make the ordinary phrases worse; longer lists were not measured.
+
+"Croatia" itself was written correctly by both streaming models in 8 synthetic sentences even
+without the list; the one change was "Croatian" becoming "Croatia" with it. Whether the list cures
+"Creation" for a particular voice is therefore **not shown** by these recordings; it has to be
+tried with that voice.
+
+In the Firefox build with a recording played into the microphone (a test copy of the build), the
+settings page's test box got "…Passe-loveny…" without the list, "…Poslovni…" with it, the first
+again after emptying the list, and "…Poslovni…" after the list was typed in again and the page
+reloaded. Not run: Chrome and Edge, the button inside SiteJanitor's panel (it passes the list the
+same way), and the Base model in the browser (in `npm run evaluate` it ran with a list set and
+ignored it).
 
 ### Where typing the text in was tried (Chromium, simulated microphone)
 
@@ -299,7 +348,8 @@ the two exchange. `src/ext/embed.ts` is the button's page.
 For `npm run evaluate`, put WAV files into `eval/recordings/` and next to each a text file with the
 same name holding exactly what was said (`01.wav`, `01.txt`, …). Results are printed and saved
 under `eval/results/`. Options (after `--`): `--models medium-streaming,small-streaming`,
-`--threads 4`, `--pace fast`, `--dir eval/smoke`. `eval/smoke/` holds the twelve synthetic phrases;
+`--threads 4`, `--pace fast`, `--dir eval/smoke`, `--words "Croatia,Zagreb"` (a list of words to
+prefer, as "My words" in the settings gives the engine). `eval/smoke/` holds the twelve synthetic phrases;
 they show that everything works and give timings, but say nothing reliable about accuracy on a
 person's voice.
 
@@ -307,14 +357,14 @@ person's voice.
 |---|---|
 | `npm run build:ext` | Type check, then build the extension into `dist/chrome` and `dist/firefox` |
 | `npm run build:ext -- --bundle-models=small-streaming` | The same, with that model packed in (nothing to download) |
-| `npm test` | Unit tests: sample-rate conversion, WAV reading, word error scoring, hotkeys, off-sites list, spacing, paragraphs, diary notes and their file names, the build step below |
+| `npm test` | Unit tests: sample-rate conversion, WAV reading, word error scoring, hotkeys, off-sites list, the list of words to prefer, spacing, paragraphs, diary notes and their file names, the build step below |
 | `npm run check` | Type check (TypeScript, strict) |
 | `npm run build` | Type check and production build of the test page into `dist/page` |
 | `npm run preview` | Serves that build at http://localhost:4173 |
 
 | Folder | Contents |
 |---|---|
-| `src/engine/` | The `SpeechEngine` interface every model sits behind, the Moonshine engine, the model list |
+| `src/engine/` | The `SpeechEngine` interface every model sits behind, the Moonshine engine, the model list, the rules for the list of words to prefer |
 | `src/audio/` | Microphone capture (audio thread), conversion to 16 kHz mono, WAV reading |
 | `src/worker/` | The speech worker (the model runs here, off the page's thread) and the page's handle on it |
 | `src/ext/` | The extension: the script in web pages (button, keys, typing the text in), the background scripts, the part that holds microphone and model (a hidden page in Chrome and Edge, the side panel in Firefox), the settings page, the diary page |

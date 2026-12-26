@@ -74,6 +74,8 @@ export interface Wishes {
   model: ModelId;
   /** Device id of the microphone; empty for the system's default. */
   microphone: string;
+  /** Names and terms the model is to prefer ("My words" in the settings). */
+  words?: string[];
 }
 
 /** Host to pages, during a diary recording: the text so far. */

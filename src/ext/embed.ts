@@ -129,7 +129,7 @@ function use(next: Settings): void {
 }
 
 function wishes(): Wishes {
-  return { model: settings.model, microphone: settings.microphone };
+  return { model: settings.model, microphone: settings.microphone, words: settings.words };
 }
 
 // ───────────────────────────── pressing and releasing ─────────────────────────────

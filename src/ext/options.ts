@@ -1,6 +1,7 @@
 /** The settings page; it is also what opens after installing, with the three setup steps on top. */
 import { MODELS } from '../engine/models.ts';
 import type { ModelId, ModelInfo } from '../engine/types.ts';
+import { MAX_WORDS, readWords, takesWords } from '../engine/words.ts';
 import { api } from './api.ts';
 import './content.ts'; // so that the "Try it" box behaves like a text field on any website
 import { describe, fromEvent, matches, objection, type Hotkey } from './hotkey.ts';
@@ -22,6 +23,8 @@ const buttons = element<HTMLInputElement>('buttons');
 const press = element<HTMLSelectElement>('press');
 const keyState = element<HTMLParagraphElement>('key-state');
 const offSites = element<HTMLTextAreaElement>('off-sites');
+const words = element<HTMLTextAreaElement>('words');
+const wordsState = element<HTMLParagraphElement>('words-state');
 const runs = element<HTMLTableElement>('runs').tBodies[0]!;
 
 let settings: Settings = await loadSettings();
@@ -247,6 +250,26 @@ function stopRecordingKey(message: string, kind: string): void {
   setTimeout(() => pauseHotkeys(false), 300);
 }
 
+words.addEventListener('change', () => {
+  // Tidied on the way in: nothing twice, no empty lines; the box then shows what was kept.
+  const list = readWords(words.value);
+  words.value = list.join('\n');
+  void saveSettings({ words: list });
+});
+
+/** Says how many words are kept, and when the chosen model cannot use them. */
+function showWords(): void {
+  if (document.activeElement !== words) words.value = settings.words.join('\n');
+  const count = settings.words.length;
+  if (count > 0 && !takesWords(settings.model)) {
+    state(wordsState, 'The Base model cannot use this list. Choose a Streaming model above to have these words preferred.', 'problem');
+  } else if (count === 0) {
+    state(wordsState, '', '');
+  } else {
+    state(wordsState, `${count} ${count === 1 ? 'word is' : 'words are'} preferred from your next dictation on${count === MAX_WORDS ? ' (the list is full)' : ''}.`, 'good');
+  }
+}
+
 /** Tells the page script on this page to ignore keys while a hotkey is being chosen. */
 function pauseHotkeys(paused: boolean): void {
   (window as unknown as { blurtPaused?: boolean }).blurtPaused = paused;
@@ -256,6 +279,7 @@ function showSettings(): void {
   buttons.checked = settings.buttons;
   press.value = settings.press;
   if (document.activeElement !== offSites) offSites.value = settings.offSites.join('\n');
+  showWords();
   element('key-dictate').textContent = describe(settings.dictateKey);
   element('key-buttons').textContent = describe(settings.buttonsKey);
   element('try-key').textContent = describe(settings.dictateKey);
