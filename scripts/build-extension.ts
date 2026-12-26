@@ -43,7 +43,7 @@ for (const browser of ['chrome', 'firefox'] as const) {
       emptyOutDir: true,
       target: 'es2023',
       rollupOptions: {
-        input: [path.join(source, 'options.html'), path.join(source, browser === 'chrome' ? 'host.html' : 'panel.html')],
+        input: [path.join(source, 'options.html'), path.join(source, 'diary.html'), path.join(source, browser === 'chrome' ? 'host.html' : 'panel.html')],
         onwarn(warning, warn) {
           // The engine also carries code for Node; the browser build leaves it out, which is right.
           if (/externalized for browser compatibility/.test(warning.message)) return;

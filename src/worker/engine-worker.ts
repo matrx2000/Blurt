@@ -23,7 +23,7 @@ const ALONE_BASE_INTERVAL = 5;
 let engine: MoonshineEngine | undefined;
 let resampler: Resampler | undefined;
 /** A recording that began before the model was loaded: its audio is kept here until then. */
-let early: { audio: Float32Array[]; ended: boolean } | undefined;
+let early: { audio: Float32Array[]; ended: boolean; long: boolean } | undefined;
 
 scope.onmessage = (event) => {
   const message = event.data;
@@ -34,8 +34,8 @@ scope.onmessage = (event) => {
         break;
       case 'start':
         resampler?.reset();
-        if (engine) engine.start();
-        else early = { audio: [], ended: false };
+        if (engine) engine.start(message.long === true);
+        else early = { audio: [], ended: false, long: message.long === true };
         break;
       case 'audio':
         ready().pushAudio(message.pcm);
@@ -104,7 +104,7 @@ async function load(model: ModelInfo, threads: number | undefined, interval: num
   if (early) {
     const kept = early;
     early = undefined;
-    next.start();
+    next.start(kept.long);
     for (const pcm of kept.audio) next.pushAudio(pcm);
     if (kept.ended) await finish();
   }

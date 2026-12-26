@@ -4,13 +4,16 @@
  */
 import { modelById } from '../engine/models.ts';
 import { api } from './api.ts';
-import { handle, tabGone, warm } from './host.ts';
-import type { Answer, Request, ToHost } from './messages.ts';
+import { handle, onPartial, tabGone, warm } from './host.ts';
+import type { Answer, Request, ToHost, ToPage } from './messages.ts';
 import { loadSettings } from './settings.ts';
 
 const status = document.getElementById('status') as HTMLParagraphElement;
 const text = document.getElementById('text') as HTMLParagraphElement;
 const settingsButton = document.getElementById('settings') as HTMLButtonElement;
+const diaryButton = document.getElementById('diary') as HTMLButtonElement;
+/** The recording in progress is a diary recording. */
+let diary = false;
 
 /** The browser window this panel belongs to. Until it is known the panel answers nothing. */
 let mine: number | undefined;
@@ -35,6 +38,24 @@ api.runtime.onMessage.addListener((message, _sender, respond) => {
 });
 
 settingsButton.addEventListener('click', () => void api.runtime.openOptionsPage());
+diaryButton.addEventListener('click', () => void openDiary());
+
+// Diary recordings: the diary page shows the text while it grows.
+onPartial((partial) => {
+  const message: ToPage = { to: 'page', partial };
+  void api.runtime.sendMessage(message).catch(() => {});
+});
+
+/** Brings the diary page to the front and starts a recording there; opens it if it is not open. */
+async function openDiary(): Promise<void> {
+  let heard = false;
+  try {
+    heard = Boolean(await api.runtime.sendMessage({ to: 'diary', command: 'record' }));
+  } catch {
+    // No diary page is open.
+  }
+  if (!heard) await api.tabs?.create?.({ url: api.runtime.getURL('diary.html#record'), active: true });
+}
 
 void start();
 
@@ -53,9 +74,10 @@ function before(request: Request): void {
 function after(request: Request, answer: Answer): void {
   switch (request.type) {
     case 'start':
+      diary = answer.ok && request.long === true;
       if (answer.ok) {
         text.hidden = true;
-        show('Listening…', 'recording');
+        show(diary ? 'Diary: listening… The text appears on the diary page.' : 'Listening…', 'recording');
       } else {
         show(answer.message, 'problem');
       }
@@ -63,6 +85,8 @@ function after(request: Request, answer: Answer): void {
     case 'stop':
       if (!answer.ok) {
         show(answer.message, 'problem');
+      } else if (diary) {
+        show('Ready. The diary note is on the diary page.', '');
       } else if (answer.text) {
         show('Ready. Last dictation:', '');
         text.textContent = answer.text;

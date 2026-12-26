@@ -7,6 +7,7 @@ import {
   type Stream,
   type Transcript,
 } from '@moonshine-ai/moonshine-wasm';
+import { paragraphs, pauseSoFar, plain } from './lines.ts';
 import { verifyFile } from './models.ts';
 import { SAMPLE_RATE, type FileLoader, type ModelInfo, type PassStats, type SpeechEngine } from './types.ts';
 
@@ -22,6 +23,16 @@ export interface MoonshineOptions {
 }
 
 const DEFAULT_UPDATE_INTERVAL = 0.5;
+/**
+ * Long recordings: after this many seconds the engine is given a fresh stream at the next pause.
+ * One stream kept for ten minutes was measured to make the engine's memory grow (636 to 763 MB);
+ * starting over now and then lets it reuse what it has.
+ */
+const FRESH_STREAM_AFTER_SECONDS = 120;
+/** The pause must have lasted this long, so that no word is cut. */
+const FRESH_STREAM_PAUSE_SECONDS = 1;
+/** The last moments of sound are given to the fresh stream too, in case a word was just beginning. */
+const CARRY_OVER_SECONDS = 0.5;
 /** A slow machine may fall behind; never wait for more than this many intervals of audio. */
 const MAX_INTERVALS = 10;
 
@@ -46,6 +57,14 @@ export class MoonshineEngine implements SpeechEngine {
   private passes = 0;
   private longestPassMs = 0;
   private finalPassMs = 0;
+  /** A long recording (diary): paragraphs at pauses, and a fresh stream now and then. */
+  private long = false;
+  /** Text of the streams already closed in this long recording. */
+  private readonly earlier: string[] = [];
+  /** Samples given to the current stream. */
+  private streamSamples = 0;
+  /** The most recent audio, at most CARRY_OVER_SECONDS of it. */
+  private recent: Float32Array[] = [];
 
   constructor(model: ModelInfo, loadFile: FileLoader, options: MoonshineOptions = {}) {
     this.model = model;
@@ -84,13 +103,17 @@ export class MoonshineEngine implements SpeechEngine {
     onProgress(1);
   }
 
-  start(): void {
+  start(long = false): void {
     // A fresh stream for every recording. A reused one can carry the last moments of the previous
     // recording into the next (seen as a stray first word such as "you").
     this.requireStream().close();
     this.stream = this.newStream();
     this.stream.start();
     this.running = true;
+    this.long = long;
+    this.earlier.length = 0;
+    this.streamSamples = 0;
+    this.recent = [];
     this.waiting = 0;
     this.lastPassSeconds = 0;
     this.partial = '';
@@ -105,17 +128,27 @@ export class MoonshineEngine implements SpeechEngine {
     const stream = this.requireStream();
     stream.addAudio(pcm, SAMPLE_RATE);
     this.samples += pcm.length;
+    this.streamSamples += pcm.length;
     this.waiting += pcm.length / SAMPLE_RATE;
+    if (this.long) this.remember(pcm);
 
     // Look again once enough new audio is in. If a pass takes longer than the interval, wait for at
     // least that much audio, so the engine is not asked faster than it can answer.
     const interval = this.options.updateInterval ?? DEFAULT_UPDATE_INTERVAL;
     const needed = Math.min(Math.max(interval, this.lastPassSeconds), interval * MAX_INTERVALS);
     if (this.waiting < needed) return;
-    const text = this.pass(stream);
+    const transcript = this.pass(stream);
+    const text = this.textWith(transcript);
     if (text !== this.partial) {
       this.partial = text;
       this.options.onPartial?.(text);
+    }
+    if (
+      this.long &&
+      this.streamSamples >= FRESH_STREAM_AFTER_SECONDS * SAMPLE_RATE &&
+      pauseSoFar(transcript.lines, this.streamSamples / SAMPLE_RATE) >= FRESH_STREAM_PAUSE_SECONDS
+    ) {
+      this.startOver(stream, transcript);
     }
   }
 
@@ -128,7 +161,7 @@ export class MoonshineEngine implements SpeechEngine {
     this.finalPassMs = performance.now() - started;
     this.passes++;
     // Not forced, so this only hands back what stop() just produced (see newStream).
-    return textOf(stream.transcribe());
+    return this.textWith(stream.transcribe());
   }
 
   cancel(): void {
@@ -164,7 +197,40 @@ export class MoonshineEngine implements SpeechEngine {
     return module.HEAPU8?.length;
   }
 
-  private pass(stream: Stream): string {
+  /** The whole recording as text: what closed streams gave, then the current one. */
+  private textWith(transcript: Transcript): string {
+    if (!this.long) return plain(transcript.lines);
+    return [...this.earlier, paragraphs(transcript.lines)].filter((part) => part.length > 0).join('\n\n');
+  }
+
+  private remember(pcm: Float32Array): void {
+    this.recent.push(pcm.slice());
+    let kept = 0;
+    for (let i = this.recent.length - 1; i >= 0; i--) {
+      kept += this.recent[i]!.length;
+      if (kept >= CARRY_OVER_SECONDS * SAMPLE_RATE) {
+        this.recent.splice(0, i);
+        break;
+      }
+    }
+  }
+
+  /** Long recordings, during a pause: keep the text so far, and go on with a fresh stream. */
+  private startOver(stream: Stream, transcript: Transcript): void {
+    const text = paragraphs(transcript.lines);
+    if (text.length > 0) this.earlier.push(text);
+    stream.close();
+    const fresh = this.newStream();
+    fresh.start();
+    this.stream = fresh;
+    this.streamSamples = 0;
+    for (const pcm of this.recent) {
+      fresh.addAudio(pcm, SAMPLE_RATE);
+      this.streamSamples += pcm.length;
+    }
+  }
+
+  private pass(stream: Stream): Transcript {
     const started = performance.now();
     const transcript = stream.transcribe(TranscribeFlags.ForceUpdate);
     const took = performance.now() - started;
@@ -172,7 +238,7 @@ export class MoonshineEngine implements SpeechEngine {
     this.lastPassSeconds = took / 1000;
     this.passes++;
     this.longestPassMs = Math.max(this.longestPassMs, took);
-    return textOf(transcript);
+    return transcript;
   }
 
   private newStream(): Stream {
@@ -190,12 +256,4 @@ export class MoonshineEngine implements SpeechEngine {
     if (!this.stream) throw new Error('The model is not loaded.');
     return this.stream;
   }
-}
-
-/** The engine cuts speech into lines at pauses; the result is all of them in order. */
-function textOf(transcript: Transcript): string {
-  return transcript.lines
-    .map((line) => line.text.trim())
-    .filter((text) => text.length > 0)
-    .join(' ');
 }

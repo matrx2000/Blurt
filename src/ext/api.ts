@@ -42,7 +42,13 @@ interface ExtensionApi {
   /** Firefox only: the extension's panel at the side of the browser window. */
   sidebarAction?: { toggle(): Promise<void> };
   windows?: { getCurrent(): Promise<{ id?: number }> };
-  tabs?: { onRemoved: { addListener(listener: (tabId: number) => void): void } };
+  tabs?: {
+    onRemoved: { addListener(listener: (tabId: number) => void): void };
+    create?(options: { url: string; active?: boolean }): Promise<{ id?: number }>;
+    /** The tab an extension page is shown in; nothing for pages that are not in a tab. */
+    getCurrent?(): Promise<{ id?: number; windowId?: number } | undefined>;
+    update?(tabId: number, change: { active?: boolean }): Promise<unknown>;
+  };
   /** Chrome only: a hidden page that may use the microphone and run workers. */
   offscreen?: {
     createDocument(options: { url: string; reasons: string[]; justification: string }): Promise<void>;

@@ -25,12 +25,20 @@ const wired = new WeakSet<WorkerEngine>();
 /** Tab and frame that is recording now, or null. */
 let owner: string | null = null;
 let opening = false;
+/** The recording in progress is a diary recording. */
+let long = false;
+let partialListener: ((text: string) => void) | undefined;
+
+/** Diary recordings: called with the text so far, each time it grows. */
+export function onPartial(listener: (text: string) => void): void {
+  partialListener = listener;
+}
 
 export async function handle(request: Request, from: string, wishes: Wishes): Promise<Answer> {
   try {
     switch (request.type) {
       case 'start':
-        return await start(from, wishes);
+        return await start(from, wishes, request.long === true);
       case 'stop':
         return await stop(from);
       case 'cancel':
@@ -66,7 +74,7 @@ export function tabGone(tabId: number): void {
   if (owner?.startsWith(`${tabId}:`)) abandon();
 }
 
-async function start(from: string, wishes: Wishes): Promise<Answer> {
+async function start(from: string, wishes: Wishes, diary: boolean): Promise<Answer> {
   if (owner !== null || opening) {
     if (owner === from) return { ok: true, openedMs: 0 };
     return failure('busy', 'Another tab is dictating right now.');
@@ -88,7 +96,7 @@ async function start(from: string, wishes: Wishes): Promise<Answer> {
       current.listenTo(channel.port2, rate);
       wired.add(current);
     }
-    current.start();
+    current.start(diary);
     try {
       await microphone.start(wishes.microphone);
     } catch (error) {
@@ -96,6 +104,7 @@ async function start(from: string, wishes: Wishes): Promise<Answer> {
       return microphoneProblem(error);
     }
     owner = from;
+    long = diary;
     return { ok: true, openedMs: performance.now() - pressed };
   } finally {
     opening = false;
@@ -123,7 +132,12 @@ function abandon(): void {
 function engineFor(model: WorkerEngine['model']): WorkerEngine {
   if (engine?.model === model) return engine;
   void engine?.dispose();
-  const next = new WorkerEngine(model, { source: { kind: 'cache', name: MODEL_CACHE } });
+  const next = new WorkerEngine(model, {
+    source: { kind: 'cache', name: MODEL_CACHE },
+    onPartial: (text) => {
+      if (owner !== null && long) partialListener?.(text);
+    },
+  });
   engine = next;
   loaded = next.load(() => {}).then(
     () => true,

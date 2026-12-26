@@ -6,8 +6,8 @@ speech recognition runs on your own computer; no audio and no text is sent anywh
 Blurt is a browser extension for Chrome, Edge and Firefox. The project also contains a plain test
 page and an evaluation script, which were used to choose the speech model on measurements.
 
-**Status:** Phase 2 of 3. The extension works; the licence page, the packaged build and the last
-checks belong to Phase 3.
+**Status:** Phase 2 of 3. The extension and its diary work; the licence page, the packaged build
+and the last checks belong to Phase 3.
 
 ## Using it
 
@@ -18,13 +18,46 @@ checks belong to Phase 3.
 - `Esc` throws the recording away.
 - `Shift+F8` shows or hides the buttons on all pages.
 
-Both keys can be changed or removed in the settings (click the Blurt icon in the toolbar). There
-you also choose between hold, click, or both; pick the microphone and the model; and list sites
-where Blurt should stay off.
+Both keys can be changed or removed in the settings. There you also choose between hold, click, or
+both; pick the microphone and the model; and list sites where Blurt should stay off. In Chrome and
+Edge the Blurt icon in the toolbar opens the settings.
+
+**In Firefox, Blurt has a side panel, and it must be open** in the window you dictate in. The Blurt
+icon in the toolbar shows and hides it; its **Settings** button opens the settings. The panel shows
+what Blurt is doing ("Listening…", then the text). Why: Firefox gives an add-on the microphone only
+from something you can see (details under "What was measured").
 
 Recording always ends when you leave the field, switch tab or window, or after two minutes. Text is
 never put into password fields, never into a different field than the one you were in (if that one
 is gone, the text is shown for copying), and Blurt never presses Enter or submits a form.
+
+## Diary: talking for a long time
+
+For getting thoughts out instead of filling a text field, Blurt has a diary page inside the
+extension.
+
+- **Start it:** in Firefox press **Start a diary note** in the Blurt side panel; the diary page
+  opens and records. In Chrome and Edge open the settings and follow **Open the Blurt Diary**, then
+  press **Start recording** there.
+- **Talk.** There is no time limit. The text appears while you speak; a pause of two seconds or
+  more starts a new paragraph. Press **Stop recording** and the text is added to the note.
+- **Notes:** a list on the left with search; each note has a title and can be typed in and
+  corrected like any text. Recording again adds to the note that is open.
+- **Keeping them:** notes live only in that tab's memory. Nothing is stored in the browser.
+  **Download .md** (or `Ctrl+S`) saves the open note as a markdown file through the browser's
+  normal download; **Download all** saves every note in one file. Where the file lands is the
+  browser's download folder, or wherever you choose if your browser asks.
+- **Before the tab closes:** notes that were not downloaded are marked with a dot, a notice at the
+  top counts them, and the tab's title shows the number. Closing the tab then brings the browser's
+  own "leave this page?" question.
+
+What you should know about that last point: a page cannot word that question itself, browsers only
+show it for a page you clicked or typed in at least once, and "downloaded" means the file was
+handed to the browser (a page is not told if you cancel a save box). Closing the whole browser or
+a crash loses notes that were not downloaded.
+
+Picking a folder of your own for the notes is not offered: Firefox (162) gives add-ons no folder
+picker, so this would have needed a helper program outside the browser.
 
 ## Build and install
 
@@ -51,7 +84,8 @@ where it is. After building again, press the reload arrow on the extension's car
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Press **Load Temporary Add-on…** and choose `dist/firefox/manifest.json`.
 
-Firefox removes an add-on loaded like this when it closes. To keep it, it must be signed.
+The Blurt side panel opens by itself. Firefox removes an add-on loaded like this when it closes. To
+keep it, it must be signed.
 
 ### Firefox, to keep it: signing for your own use
 
@@ -100,6 +134,10 @@ does not.
 The settings page opens by itself after installing. Three steps: allow the microphone, download a
 speech model (once; afterwards everything works without internet), try it in the test box.
 
+In Firefox, leave "Remember this decision" ticked when it asks about the microphone. Without it the
+permission only holds for the settings tab, and the side panel, which does the recording, does not
+get it. The settings page notices this and says so.
+
 ## What was measured
 
 All on one desktop computer (24 processor threads, no use of the graphics card), with twelve test
@@ -127,6 +165,20 @@ threads that share memory. Firefox does not let extension pages do that, so ther
 everything on one thread. It gives the same text, later. The older Base model is the quickest in
 Firefox.
 
+**Firefox needs the side panel, and why.** Chrome and Edge offer extensions a hidden page that may
+use the microphone. Firefox has nothing like it. Tried in Firefox 162, each with the microphone
+permission already on record for the extension:
+
+| Where the microphone was opened from | Result |
+|---|---|
+| The extension's hidden background page | Refused ("not allowed in the current context") |
+| An extension page in a tab that is not in front | Firefox holds the request back until that tab is in front |
+| An extension frame placed inside the web page | Firefox asks for every website, and a yes gives that website the microphone |
+| The extension's side panel | Opens without a question, whichever tab of that window is in front |
+
+So in Firefox the side panel holds the microphone and the model. Each browser window has its own
+panel, and with it its own copy of the model in memory.
+
 ### Where typing the text in was tried (Chromium, simulated microphone)
 
 | Works | |
@@ -143,9 +195,21 @@ Not tried, because they need a signed-in account or their demo page refused the 
 Gmail compose, GitHub comment box, Google Docs (expected not to work: it draws its own text and has
 no ordinary text field), Quill, Draft.js.
 
-In Firefox the extension was run with Firefox's stand-in microphone, which is a tone: download,
-model loading, microphone and the path back to the field work; words in the Firefox extension still
-need a try with a real voice. In Edge a dictation gave the same text as in Chromium.
+In Firefox the extension was run by the test programs with Firefox's stand-in microphone, which is
+a tone, and with Firefox's normal permission rules: the panel opens on install, the microphone
+question is remembered, the panel opens the microphone, the sound reaches the engine, and a closed
+panel gives a clear message on the page. Dictating real words in Firefox was tried by hand and
+works; it has not been timed there. In Edge a dictation gave the same text as in Chromium.
+
+### Long recordings
+
+One recording of ten minutes (the twelve phrases with pauses, repeated; Small Streaming, all
+threads, run outside the browser): 1271 words spoken, 1271 written, none lost or doubled, 25
+replaced (2 %, the same kind of slips as in the short phrases). The engine needed about a fifth of
+real time. Its memory grew from 637 to 763 MB in the first two minutes and stayed there; to keep
+it there, the diary gives the engine a fresh start at a pause every two minutes. In Chromium, a
+40-second diary recording showed the text growing while speaking and was finished 136 ms after
+Stop. Longer than ten minutes, and long recordings on Firefox's single thread, are not measured.
 
 ### What goes over the network
 
@@ -155,6 +219,23 @@ Checked by sending all of the browser's connections through a logging proxy:
 - before that, and during three dictations: none
 - with the network cut off after the download: dictation still works, and nothing is attempted
 
+## Where the model files are, and removing them
+
+A downloaded model is kept in the browser's own storage for the extension, inside your browser
+profile folder; each browser has its own copy. Found by looking:
+
+- Firefox: `%APPDATA%\Mozilla\Firefox\Profiles\<profile>\storage\default\moz-extension+++<id>\cache`
+- Chromium (Chrome, Edge): `<profile>\Default\Service Worker\CacheStorage\…`
+
+**Delete** next to a model in the settings removes it. Removing the extension removes its models
+too: tested in Firefox (the storage folder was gone right after) and in Chromium (the profile went
+from 171 MB back to 6 MB). One exception, also tested: an add-on loaded temporarily in Firefox
+through `about:debugging` keeps its model when Firefox closes, so after loading it again nothing
+has to be downloaded; press **Remove** there to get rid of the add-on and its model.
+
+The 610 MB in the project's `models` folder are a separate copy for the test page and the
+evaluation; the extension does not use it.
+
 ## Permissions, and why each is there
 
 | Permission | Why |
@@ -162,6 +243,7 @@ Checked by sending all of the browser's connections through a logging proxy:
 | Run on all pages (`<all_urls>` content script) | The button and the keys must be there wherever a text field is. The script only looks at the field you focus; it reads nothing else from the page. |
 | `storage` | Your settings and the list of the last dictations' timings (no text is stored). |
 | `offscreen` (Chrome, Edge) | A hidden page holds the microphone and the model; Chrome's background script is not allowed to. |
+| Side panel (Firefox) | Holds the microphone and the model there; needs no permission of its own. |
 | `https://download.moonshine.ai/*` | Downloading the model files. Nothing else is ever fetched. |
 | Microphone | Asked by the browser on the settings page. Open only while you dictate. |
 
@@ -184,7 +266,7 @@ person's voice.
 |---|---|
 | `npm run build:ext` | Type check, then build the extension into `dist/chrome` and `dist/firefox` |
 | `npm run build:ext -- --bundle-models=small-streaming` | The same, with that model packed in (nothing to download) |
-| `npm test` | Unit tests: sample-rate conversion, WAV reading, word error scoring, hotkeys, off-sites list, spacing, the build step below |
+| `npm test` | Unit tests: sample-rate conversion, WAV reading, word error scoring, hotkeys, off-sites list, spacing, paragraphs, diary notes and their file names, the build step below |
 | `npm run check` | Type check (TypeScript, strict) |
 | `npm run build` | Type check and production build of the test page into `dist/page` |
 | `npm run preview` | Serves that build at http://localhost:4173 |
@@ -194,7 +276,7 @@ person's voice.
 | `src/engine/` | The `SpeechEngine` interface every model sits behind, the Moonshine engine, the model list |
 | `src/audio/` | Microphone capture (audio thread), conversion to 16 kHz mono, WAV reading |
 | `src/worker/` | The speech worker (the model runs here, off the page's thread) and the page's handle on it |
-| `src/ext/` | The extension: the script in web pages (button, keys, typing the text in), the background script, the page that holds microphone and model, the settings page |
+| `src/ext/` | The extension: the script in web pages (button, keys, typing the text in), the background scripts, the part that holds microphone and model (a hidden page in Chrome and Edge, the side panel in Firefox), the settings page, the diary page |
 | `src/page/` | The test page |
 | `src/eval/` | Word error rate, median, percentiles |
 | `scripts/` | Model download, evaluation, extension build |

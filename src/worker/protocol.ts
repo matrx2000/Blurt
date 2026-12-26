@@ -9,7 +9,8 @@ export type ModelSource = { kind: 'server' } | { kind: 'cache'; name: string };
 /** Messages from the page to the speech worker. */
 export type ToWorker =
   | { type: 'load'; model: ModelId; threads: number | undefined; interval: number; source: ModelSource }
-  | { type: 'start' }
+  /** `long`: a long recording (diary), with paragraphs at pauses. */
+  | { type: 'start'; long?: boolean }
   /** 16 kHz mono, already converted (the WAV file path). */
   | { type: 'audio'; pcm: Float32Array }
   /** Microphone audio will arrive on this port, straight from the audio thread, at this rate. */

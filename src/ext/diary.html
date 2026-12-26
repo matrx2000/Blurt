@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blurt Diary</title>
+    <link rel="icon" href="./icons/icon-32.png" />
+    <link rel="stylesheet" href="./diary.css" />
+  </head>
+  <body>
+    <header>
+      <img src="./icons/icon-128.png" alt="" width="44" height="44" />
+      <div class="grow">
+        <h1>Blurt Diary</h1>
+        <p>Talk for as long as you like; the words are written down on this computer. Notes live only in this tab: download them as markdown files to keep them.</p>
+      </div>
+      <button id="download-all" type="button">Download all</button>
+    </header>
+    <p id="warning" class="warning" hidden></p>
+    <main>
+      <aside>
+        <button id="new" type="button" class="primary">New note</button>
+        <input id="search" type="search" placeholder="Search notes" aria-label="Search notes" />
+        <ul id="list"></ul>
+        <p id="empty" class="soft">No notes yet. Press “Start recording” and talk, or press “New note” and type.</p>
+      </aside>
+      <section>
+        <input id="title" type="text" aria-label="Title" placeholder="Title" />
+        <div class="bar">
+          <button id="record" type="button" class="primary">Start recording</button>
+          <span id="timer" class="timer"></span>
+          <span class="grow"></span>
+          <button id="download" type="button">Download .md</button>
+          <button id="delete" type="button">Delete</button>
+        </div>
+        <p id="state" class="state"></p>
+        <p id="live" class="live" hidden></p>
+        <textarea id="text" placeholder="Your note. Dictated text is added at the end when you stop recording; you can type and correct here at any time."></textarea>
+        <p id="info" class="soft"></p>
+      </section>
+    </main>
+    <script type="module" src="./diary.ts"></script>
+  </body>
+</html>

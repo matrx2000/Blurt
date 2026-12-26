@@ -9,7 +9,8 @@ import type { ModelId, PassStats } from '../engine/types.ts';
 
 /** What a page asks for. */
 export type Request =
-  | { type: 'start' }
+  /** `long`: a diary recording. No time limit, paragraphs at pauses, and the text so far is sent to the page while it grows. */
+  | { type: 'start'; long?: boolean }
   | { type: 'stop' }
   | { type: 'cancel' }
   /** Is everything in place for dictation? Used by the settings page. */
@@ -45,6 +46,12 @@ export interface Wishes {
   model: ModelId;
   /** Device id of the microphone; empty for the system's default. */
   microphone: string;
+}
+
+/** Host to pages, during a diary recording: the text so far. */
+export interface ToPage {
+  to: 'page';
+  partial: string;
 }
 
 export type Problem =

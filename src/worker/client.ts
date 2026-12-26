@@ -50,8 +50,8 @@ export class WorkerEngine implements SpeechEngine {
     });
   }
 
-  start(): void {
-    this.send({ type: 'start' });
+  start(long = false): void {
+    this.send({ type: 'start', long });
   }
 
   /** The array is handed over to the worker and is empty afterwards. */
