@@ -69,7 +69,7 @@ async function fetchFile(model: ModelInfo, file: ModelFile, onBytes: (loaded: nu
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
       // A build may carry the model inside the extension; then nothing is downloaded at all.
-      const bytes = (await read(api.runtime.getURL(`models/${model.id}/${file.name}`), file, onBytes, true)) ?? (await read(file.url, file, onBytes, false));
+      const bytes = (await packed(model, file, onBytes)) ?? (await read(file.url, file, onBytes, false));
       if (!bytes) throw new Error('no data');
       await verifyFile(file, bytes);
       return bytes;
@@ -79,6 +79,23 @@ async function fetchFile(model: ModelInfo, file: ModelFile, onBytes: (loaded: nu
     }
   }
   throw new Error(`Could not download ${file.name} after ${ATTEMPTS} attempts: ${problem instanceof Error ? problem.message : String(problem)}`);
+}
+
+/**
+ * The copy of a file packed inside the extension, or null when there is none. Browsers say "there is
+ * none" in different ways: Chrome refuses the request; Firefox, for an add-on loaded from a folder,
+ * answers as if the file were there and then fails while handing over its contents. Whatever goes
+ * wrong here only means "not packed", and the file is downloaded instead.
+ */
+async function packed(model: ModelInfo, file: ModelFile, onBytes: (loaded: number) => void): Promise<Uint8Array | null> {
+  try {
+    const bytes = await read(api.runtime.getURL(`models/${model.id}/${file.name}`), file, onBytes, true);
+    if (bytes && bytes.length === file.size) return bytes;
+  } catch {
+    // not packed
+  }
+  onBytes(0);
+  return null;
 }
 
 /** Reads one address into memory. With `optional`, a missing file gives null instead of an error. */
