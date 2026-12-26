@@ -1,0 +1,1 @@
+Increase the sample rate to sixteen kilohertz and filter out the noise.

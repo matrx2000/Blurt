@@ -1,0 +1,1 @@
+The battery management system reports a voltage drop under heavy load.

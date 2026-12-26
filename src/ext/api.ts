@@ -1,0 +1,60 @@
+/**
+ * The small part of the browser's extension interface this project uses, typed by hand so that no
+ * type package is needed. Firefox calls it `browser`, Chrome `chrome`; in Manifest V3 both return
+ * promises.
+ */
+
+export interface Sender {
+  tab?: { id?: number };
+  frameId?: number;
+  url?: string;
+}
+
+interface StorageChange {
+  oldValue?: unknown;
+  newValue?: unknown;
+}
+
+interface ExtensionApi {
+  runtime: {
+    id: string;
+    getURL(path: string): string;
+    sendMessage(message: unknown): Promise<unknown>;
+    openOptionsPage(): Promise<void>;
+    onMessage: {
+      addListener(
+        listener: (message: unknown, sender: Sender, respond: (answer: unknown) => void) => boolean | undefined,
+      ): void;
+    };
+    onInstalled: { addListener(listener: (details: { reason: string }) => void): void };
+    getContexts?(filter: { contextTypes: string[] }): Promise<unknown[]>;
+  };
+  storage: {
+    local: {
+      get(keys: string | string[]): Promise<Record<string, unknown>>;
+      set(items: Record<string, unknown>): Promise<void>;
+    };
+    onChanged: {
+      addListener(listener: (changes: Record<string, StorageChange>, area: string) => void): void;
+    };
+  };
+  action?: { onClicked: { addListener(listener: () => void): void } };
+  tabs?: { onRemoved: { addListener(listener: (tabId: number) => void): void } };
+  /** Chrome only: a hidden page that may use the microphone and run workers. */
+  offscreen?: {
+    createDocument(options: { url: string; reasons: string[]; justification: string }): Promise<void>;
+  };
+}
+
+const scope = globalThis as unknown as { browser?: ExtensionApi; chrome?: ExtensionApi };
+
+export const api: ExtensionApi = (scope.browser ?? scope.chrome)!;
+
+/** True while the extension is alive; false in a page whose extension was reloaded or removed. */
+export function alive(): boolean {
+  try {
+    return Boolean(api?.runtime?.id);
+  } catch {
+    return false;
+  }
+}

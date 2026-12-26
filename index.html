@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local dictation: test page</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/page/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Local dictation: test page</h1>
+        <p>Hold the button, speak English, release. Recognition runs in this browser; no audio or text leaves this computer.</p>
+      </header>
+
+      <section>
+        <h2>1. Model</h2>
+        <div class="row">
+          <label>Model <select id="model"></select></label>
+          <label>Runs on
+            <select id="backend">
+              <option value="wasm">Processor (WebAssembly)</option>
+              <option value="webgpu" disabled>Graphics card (WebGPU): this engine has no such mode</option>
+            </select>
+          </label>
+          <label>Processor threads <select id="threads"></select></label>
+          <button id="load" type="button">Load model</button>
+        </div>
+        <progress id="progress" value="0" max="1" hidden></progress>
+        <p id="status" role="status"></p>
+        <dl id="facts"></dl>
+      </section>
+
+      <section>
+        <h2>2. Speak</h2>
+        <button id="hold" type="button" disabled>Hold to talk</button>
+        <p class="hint">Hold the button with the mouse, or give it focus and hold Space. The microphone is only open while you hold.</p>
+        <div id="transcript" aria-live="polite"></div>
+      </section>
+
+      <section>
+        <h2>3. Or play WAV files</h2>
+        <div class="row">
+          <input id="wav" type="file" accept=".wav,audio/wav,audio/x-wav" multiple disabled />
+          <label class="check"><input id="paced" type="checkbox" checked /> Play at speaking speed</label>
+          <label class="check"><input id="trim" type="checkbox" checked /> Release 0.15 s after the last word</label>
+        </div>
+        <p class="hint">Every model gets exactly the same audio this way. At speaking speed the wait after "release" is the one a user would see.</p>
+      </section>
+
+      <section>
+        <h2>4. Numbers</h2>
+        <table id="runs">
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Model</th>
+              <th>Audio</th>
+              <th>Release to text</th>
+              <th>of that, engine</th>
+              <th>Looks while speaking</th>
+              <th>Slowest look</th>
+              <th>Text</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/src/page/main.ts"></script>
+  </body>
+</html>

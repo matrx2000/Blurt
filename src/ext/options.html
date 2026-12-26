@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blurt settings</title>
+    <link rel="icon" href="./icons/icon-32.png" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="./icons/icon-128.png" alt="" width="56" height="56" />
+        <div>
+          <h1>Blurt</h1>
+          <p>Hold, speak, release: your words are typed into the text field. Speech is turned into text on this computer; no audio and no text is sent anywhere.</p>
+        </div>
+      </header>
+      <p id="blocker" class="problem" hidden></p>
+
+      <section>
+        <h2><span class="step">1</span> Microphone</h2>
+        <p id="mic-state" class="state"></p>
+        <div class="row">
+          <button id="mic-allow" type="button">Allow the microphone</button>
+          <label>Use <select id="mic-device"><option value="">the system's default microphone</option></select></label>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="step">2</span> Speech model</h2>
+        <p class="hint">Downloaded once (from download.moonshine.ai), checked, and kept on this computer. After that no network is needed.</p>
+        <div id="models"></div>
+        <progress id="progress" value="0" max="1" hidden></progress>
+        <p id="model-state" class="state"></p>
+      </section>
+
+      <section>
+        <h2><span class="step">3</span> Try it</h2>
+        <p class="hint">Click into the box, then hold the microphone button at its edge (or <kbd id="try-key"></kbd>), speak, and release. A short click switches recording on until you click again. Esc throws a recording away.</p>
+        <textarea id="try" rows="4" placeholder="Click here, then hold the microphone button and speak…"></textarea>
+      </section>
+
+      <section>
+        <h2>Buttons and keys</h2>
+        <label class="check"><input id="buttons" type="checkbox" /> Show the microphone button on the text field I am in</label>
+        <div class="row">
+          <label>Pressing the button or key
+            <select id="press">
+              <option value="both">short tap switches on/off, longer press records while held</option>
+              <option value="hold">records while held</option>
+              <option value="toggle">one press starts, the next stops</option>
+            </select>
+          </label>
+        </div>
+        <table class="keys">
+          <tr><th>Dictate</th><td><kbd id="key-dictate"></kbd></td><td><button data-key="dictateKey" type="button">Change</button> <button data-clear="dictateKey" type="button">Remove</button></td></tr>
+          <tr><th>Show or hide the buttons</th><td><kbd id="key-buttons"></kbd></td><td><button data-key="buttonsKey" type="button">Change</button> <button data-clear="buttonsKey" type="button">Remove</button></td></tr>
+        </table>
+        <p id="key-state" class="state"></p>
+      </section>
+
+      <section>
+        <h2>Sites where Blurt stays off</h2>
+        <p class="hint">One site per line, for example <code>bank.example</code>. Sub-sites are included.</p>
+        <textarea id="off-sites" rows="3" spellcheck="false"></textarea>
+      </section>
+
+      <section>
+        <h2>Last dictations</h2>
+        <p class="hint">Measured inside the extension: from releasing the button or key until the text was in the field.</p>
+        <table id="runs">
+          <thead><tr><th>When</th><th>Site</th><th>Audio</th><th>Release to text</th><th>of that, engine</th><th>Microphone opened after</th><th>Typed in</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>
