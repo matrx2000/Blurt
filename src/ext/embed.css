@@ -1,0 +1,15 @@
+/* The frame is as big as the button and see-through around it, so it sits in the other add-on's
+   page like one of that page's own buttons. */
+:root { color-scheme: light dark; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+#mic {
+  display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 6px;
+  background: transparent; color: color-mix(in srgb, CanvasText 62%, transparent); cursor: pointer;
+  user-select: none; touch-action: none;
+}
+#mic:hover { color: CanvasText; background: color-mix(in srgb, CanvasText 9%, transparent); }
+#mic[data-phase='starting'] { background: #f59e0b; color: #fff; }
+#mic[data-phase='recording'] { background: #dc2626; color: #fff; animation: pulse 1.1s ease-in-out infinite; }
+#mic[data-phase='finishing'] { background: #6d28d9; color: #fff; }
+@keyframes pulse { 50% { background: #f87171; } }
+@media (prefers-reduced-motion: reduce) { #mic[data-phase='recording'] { animation: none; } }

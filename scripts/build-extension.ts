@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'vite';
 import { modelById } from '../src/engine/models.ts';
+import { EMBEDDERS } from '../src/ext/embed-protocol.ts';
 import { noTextCode, textCodeIn, withoutTextCode } from './no-text-code.ts';
 
 type Browser = 'chrome' | 'firefox';
@@ -43,7 +44,8 @@ for (const browser of ['chrome', 'firefox'] as const) {
       emptyOutDir: true,
       target: 'es2023',
       rollupOptions: {
-        input: [path.join(source, 'options.html'), path.join(source, 'diary.html'), path.join(source, browser === 'chrome' ? 'host.html' : 'panel.html')],
+        // embed.html: the microphone button other add-ons show in their own pages (Firefox only).
+        input: ['options.html', 'diary.html', ...(browser === 'chrome' ? ['host.html'] : ['panel.html', 'embed.html'])].map((page) => path.join(source, page)),
         onwarn(warning, warn) {
           // The engine also carries code for Node; the browser build leaves it out, which is right.
           if (/externalized for browser compatibility/.test(warning.message)) return;
@@ -118,6 +120,8 @@ function manifest(browser: Browser): Record<string, unknown> {
       default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },
       open_at_install: true,
     },
+    // The microphone button that the add-ons named here may show inside their own pages.
+    web_accessible_resources: [{ resources: ['embed.html'], extension_ids: EMBEDDERS }],
     // Lets you give the panel a key of your own under "Manage Extension Shortcuts"; none is set here.
     commands: { _execute_sidebar_action: { description: 'Show or hide the Blurt panel' } },
     browser_specific_settings: {

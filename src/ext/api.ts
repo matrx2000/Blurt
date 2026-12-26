@@ -5,9 +5,20 @@
  */
 
 export interface Sender {
+  /** Id of the add-on that sent the message. */
+  id?: string;
   tab?: { id?: number; windowId?: number };
   frameId?: number;
   url?: string;
+}
+
+/** A lasting line between two parts of the extension. */
+export interface Port {
+  name: string;
+  postMessage(message: unknown): void;
+  disconnect(): void;
+  onMessage: { addListener(listener: (message: unknown) => void): void };
+  onDisconnect: { addListener(listener: () => void): void };
 }
 
 interface StorageChange {
@@ -21,7 +32,15 @@ interface ExtensionApi {
     getURL(path: string): string;
     sendMessage(message: unknown): Promise<unknown>;
     openOptionsPage(): Promise<void>;
+    connect(info: { name: string }): Port;
+    onConnect: { addListener(listener: (port: Port) => void): void };
     onMessage: {
+      addListener(
+        listener: (message: unknown, sender: Sender, respond: (answer: unknown) => void) => boolean | undefined,
+      ): void;
+    };
+    /** Messages from other add-ons. */
+    onMessageExternal?: {
       addListener(
         listener: (message: unknown, sender: Sender, respond: (answer: unknown) => void) => boolean | undefined,
       ): void;

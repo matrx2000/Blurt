@@ -27,6 +27,15 @@ icon in the toolbar shows and hides it; its **Settings** button opens the settin
 what Blurt is doing ("Listening…", then the text). Why: Firefox gives an add-on the microphone only
 from something you can see (details under "What was measured").
 
+**In SiteJanitor's panel (Firefox).** A browser never lets one add-on put its button into another
+add-on's pages, and Firefox shows one side panel per window, so Blurt's panel is closed while
+SiteJanitor's is open. For that, SiteJanitor shows a small page of Blurt's inside its own panel:
+the same microphone button, on whichever text box of the panel has the cursor, with the same keys.
+While SiteJanitor's panel is open, that button also does the listening for web pages in the window,
+so dictation carries on everywhere. The first time, Firefox asks whether *SiteJanitor* may use the
+microphone: allow it and leave "Remember this decision" ticked (why: see "What was measured"). The
+speech model is loaded at the first press there, not when the panel opens.
+
 Recording always ends when you leave the field, switch tab or window, or after two minutes. Text is
 never put into password fields, never into a different field than the one you were in (if that one
 is gone, the text is shown for copying), and Blurt never presses Enter or submits a form.
@@ -179,6 +188,33 @@ permission already on record for the extension:
 So in Firefox the side panel holds the microphone and the model. Each browser window has its own
 panel, and with it its own copy of the model in memory.
 
+**Inside SiteJanitor's panel (Firefox 162, both add-ons loaded from their folders).** Blurt's
+button page is shown there in a frame. What was found:
+
+| Question | Result |
+|---|---|
+| Does the frame see the downloaded model and Blurt's settings? | Yes, both. |
+| Microphone, with the permission on record for Blurt only | Never opens, and Firefox shows no question: the request waits for ever. |
+| Microphone, with the permission on record for SiteJanitor | Opens without a question. Firefox decides by the page around the frame. |
+| Do messages from Blurt's background reach the frame? | No. The frame keeps a direct line (a port) to the background instead, and connects again when the background, which Firefox stops after a while, is needed. |
+
+So SiteJanitor asks for the microphone once ("Allow SiteJanitor to use your microphone?",
+"Remember this decision" is ticked) and lets go of it at once; the listening happens in Blurt's
+frame. The frame never asks for the microphone before the permission is on record, because that
+request would hang.
+
+Tried there, with a recording in place of Firefox's stand-in microphone (which is only a tone):
+the key held, the key tapped, `Esc`, the mouse held on the button, click to start and click to
+stop, text put in at the cursor in the middle of other text, and a text box that disappeared while
+recording (the words were offered for copying and no other box was changed). Dictation from a web
+page worked through the frame too, also after Firefox had stopped Blurt's background. The wait
+after letting go **in the middle of a word** was 734 to 816 ms in eight dictations (median 759 ms,
+Small Streaming, one thread); when the sentence was finished before letting go, the text was there
+after 9 to 18 ms. Not tried there: a real voice.
+
+Also tried: a website with the button page in a frame, and an add-on that is not on Blurt's list.
+Neither got the page to load, and the add-on got no answer from Blurt.
+
 ### Where typing the text in was tried (Chromium, simulated microphone)
 
 | Works | |
@@ -246,6 +282,7 @@ evaluation; the extension does not use it.
 | Side panel (Firefox) | Holds the microphone and the model there; needs no permission of its own. |
 | `https://download.moonshine.ai/*` | Downloading the model files. Nothing else is ever fetched. |
 | Microphone | Asked by the browser on the settings page. Open only while you dictate. |
+| One page open to one other add-on (Firefox: `web_accessible_resources`) | `embed.html`, the microphone button, may be shown by the add-ons named in `src/ext/embed-protocol.ts` (SiteJanitor) inside their own pages. No website and no other add-on can load it, and Blurt's background answers only those add-ons. What you say there goes to that add-on's text box, as text. |
 
 ## For development
 
@@ -254,6 +291,10 @@ npm run models      downloads the three models (about 610 MB) into models/ and v
 npm run dev         the test page, at http://localhost:5173
 npm run evaluate    word error rate and wait for every model, on the recordings in eval/recordings/
 ```
+
+To let another add-on show the microphone button in its own pages (Firefox), add its add-on id to
+`EMBEDDERS` in `src/ext/embed-protocol.ts` and build again. That file also describes the messages
+the two exchange. `src/ext/embed.ts` is the button's page.
 
 For `npm run evaluate`, put WAV files into `eval/recordings/` and next to each a text file with the
 same name holding exactly what was said (`01.wav`, `01.txt`, …). Results are printed and saved

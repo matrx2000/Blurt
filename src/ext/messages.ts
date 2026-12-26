@@ -39,6 +39,34 @@ export interface ToHost {
 }
 
 /**
+ * Firefox: a host that the background's messages do not reach (the button shown inside another
+ * add-on's panel: Firefox 162 delivers nothing to it) connects to the background by a port with this
+ * name instead. It first says which browser window it serves (PortHello), then gets PortCalls and
+ * answers each with a PortAnswer.
+ */
+export const HOST_PORT = 'window-host';
+
+/**
+ * Storage key the background writes when it needs such a host and has none. The browser stops the
+ * background when it is idle, which cuts the ports; the hosts see this change and connect again.
+ */
+export const AWAKE_KEY = 'awake';
+
+export interface PortHello {
+  window: number;
+}
+
+export type PortCall =
+  | { id: number; request: Request; owner: string; wishes: Wishes }
+  /** A tab was closed; a recording it owned must end. */
+  | { tabGone: number };
+
+export interface PortAnswer {
+  id: number;
+  answer: Answer;
+}
+
+/**
  * The settings the host needs. They travel with every request because Chrome's offscreen page may
  * not read the extension's storage itself.
  */

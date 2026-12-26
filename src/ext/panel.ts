@@ -4,9 +4,10 @@
  */
 import { modelById } from '../engine/models.ts';
 import { api } from './api.ts';
-import { handle, onPartial, tabGone, warm } from './host.ts';
-import type { Answer, Request, ToHost, ToPage } from './messages.ts';
+import { warm } from './host.ts';
+import type { Answer, Request } from './messages.ts';
 import { loadSettings } from './settings.ts';
+import { serveWindow } from './window-host.ts';
 
 const status = document.getElementById('status') as HTMLParagraphElement;
 const text = document.getElementById('text') as HTMLParagraphElement;
@@ -18,33 +19,10 @@ let diary = false;
 /** The browser window this panel belongs to. Until it is known the panel answers nothing. */
 let mine: number | undefined;
 
-api.runtime.onMessage.addListener((message, _sender, respond) => {
-  const envelope = message as Partial<ToHost> & { tabGone?: number };
-  if (envelope.to !== 'host') return undefined;
-  if (typeof envelope.tabGone === 'number') {
-    tabGone(envelope.tabGone);
-    return undefined;
-  }
-  if (!envelope.request || typeof envelope.owner !== 'string' || !envelope.wishes) return undefined;
-  // A page in another window is served by that window's own panel.
-  if (mine === undefined || envelope.window !== mine) return undefined;
-  const request = envelope.request;
-  before(request);
-  void handle(request, envelope.owner, envelope.wishes).then((answer) => {
-    after(request, answer);
-    respond(answer);
-  });
-  return true; // the answer comes later
-});
+serveWindow({ window: () => mine, before, after });
 
 settingsButton.addEventListener('click', () => void api.runtime.openOptionsPage());
 diaryButton.addEventListener('click', () => void openDiary());
-
-// Diary recordings: the diary page shows the text while it grows.
-onPartial((partial) => {
-  const message: ToPage = { to: 'page', partial };
-  void api.runtime.sendMessage(message).catch(() => {});
-});
 
 /** Brings the diary page to the front and starts a recording there; opens it if it is not open. */
 async function openDiary(): Promise<void> {
