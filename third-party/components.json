@@ -368,7 +368,7 @@
 
   "material": [
     {
-      "name": "Icons (src/ext/icon.svg and src/ext/public/icons)",
+      "name": "Icons (src/ext/icon.svg and src/ext/public/icons) and the README header image (docs/header.svg)",
       "note": "Made for Blurt; under Blurt's own licence."
     },
     {

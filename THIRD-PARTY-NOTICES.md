@@ -362,7 +362,7 @@ Programs on the developer's computer that are neither in package-lock.json nor i
 
 ## 4. Other material
 
-- Icons (src/ext/icon.svg and src/ext/public/icons): Made for Blurt; under Blurt's own licence.
+- Icons (src/ext/icon.svg and src/ext/public/icons) and the README header image (docs/header.svg): Made for Blurt; under Blurt's own licence.
 - Test recordings (eval/smoke): Twelve short English phrases, made for Blurt with the synthetic voices built into Windows (Microsoft). They are in the repository for the tests and are not part of the extension.
 
 ## 5. Licence texts

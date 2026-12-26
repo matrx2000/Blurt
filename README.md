@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/header.svg" width="100%" alt="Blurt. Hold. Speak. Release. Speech becomes text in the field you are in. Runs on your computer, nothing is sent anywhere. For Chrome, Edge and Firefox.">
+</p>
+
 # Blurt
 
 Hold a button or a key, speak English, let go: the text is typed into the field you were in. All
