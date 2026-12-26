@@ -3,6 +3,13 @@
   "private": true,
   "version": "0.1.0",
   "description": "Blurt: hold, speak English, release, and the text is typed into the field. All recognition runs on the device.",
+  "author": "Rene Radojcic",
+  "license": "MIT",
+  "homepage": "https://github.com/matrx2000/Blurt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matrx2000/Blurt.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +19,8 @@
     "test": "node --test \"tests/*.test.ts\"",
     "models": "node scripts/fetch-models.ts",
     "evaluate": "node scripts/evaluate.ts",
-    "build:ext": "tsc --noEmit && node scripts/build-extension.ts"
+    "build:ext": "tsc --noEmit && node scripts/build-extension.ts",
+    "sbom": "node scripts/sbom.ts"
   },
   "dependencies": {
     "@moonshine-ai/moonshine-wasm": "0.1.6"

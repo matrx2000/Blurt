@@ -6,8 +6,18 @@ speech recognition runs on your own computer; no audio and no text is sent anywh
 Blurt is a browser extension for Chrome, Edge and Firefox. The project also contains a plain test
 page and an evaluation script, which were used to choose the speech model on measurements.
 
-**Status:** Phase 2 of 3. The extension and its diary work; the licence page, the packaged build
-and the last checks belong to Phase 3.
+Created by **Rene Radojcic**. Blurt's own code is under the MIT licence ([LICENSE](LICENSE)). The
+software by other people that Blurt contains or is built with is listed, with its licences, in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and, for programs, in [sbom.cdx.json](sbom.cdx.json).
+
+**Other add-ons use Blurt too.** Blurt can lend its microphone button to another add-on, which then
+gets dictation in its own pages without carrying a speech engine itself.
+[SiteJanitor](https://github.com/matrx2000/SiteJanitor), a browser add-on by the same author, does
+this in its side panel (see "In SiteJanitor's panel" below; how to add another add-on is under
+"For development").
+
+**Status:** Phase 2 of 3. The extension and its diary work, and the licences of everything inside
+are listed and go with the extension; the packaged build and the last checks belong to Phase 3.
 
 ## Using it
 
@@ -355,9 +365,10 @@ person's voice.
 
 | Command | What it does |
 |---|---|
-| `npm run build:ext` | Type check, then build the extension into `dist/chrome` and `dist/firefox` |
+| `npm run build:ext` | Type check, then build the extension into `dist/chrome` and `dist/firefox`, each with `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` |
 | `npm run build:ext -- --bundle-models=small-streaming` | The same, with that model packed in (nothing to download) |
-| `npm test` | Unit tests: sample-rate conversion, WAV reading, word error scoring, hotkeys, off-sites list, the list of words to prefer, spacing, paragraphs, diary notes and their file names, the build step below |
+| `npm run sbom` | Writes `sbom.cdx.json` and `THIRD-PARTY-NOTICES.md` again; run it after changing a dependency (`-- --check` only says whether they are up to date) |
+| `npm test` | Unit tests: sample-rate conversion, WAV reading, word error scoring, hotkeys, off-sites list, the list of words to prefer, spacing, paragraphs, diary notes and their file names, the build step below, the SBOM and notices being up to date |
 | `npm run check` | Type check (TypeScript, strict) |
 | `npm run build` | Type check and production build of the test page into `dist/page` |
 | `npm run preview` | Serves that build at http://localhost:4173 |
@@ -370,8 +381,10 @@ person's voice.
 | `src/ext/` | The extension: the script in web pages (button, keys, typing the text in), the background scripts, the part that holds microphone and model (a hidden page in Chrome and Edge, the side panel in Firefox), the settings page, the diary page |
 | `src/page/` | The test page |
 | `src/eval/` | Word error rate, median, percentiles |
-| `scripts/` | Model download, evaluation, extension build |
+| `scripts/` | Model download, evaluation, extension build, SBOM and notices |
 | `models.json` | Every model file with the exact address it came from, its size and SHA-256 |
+| `third-party/` | `components.json`: who made Blurt and what is compiled into the speech engine; `licenses/`: the licence texts, copied from each project |
+| `sbom.cdx.json`, `THIRD-PARTY-NOTICES.md` | The list of everything used, for programs and for people; written by `npm run sbom` |
 
 Everything the extension runs is inside its folder; only model files are downloaded, as data, from
 the exact addresses in `models.json`, and each is checked against its SHA-256 before it is stored
@@ -385,14 +398,47 @@ stops instead of producing something that fails.
 
 ## Third-party software
 
-| Package | Version | Licence | Used for |
+Everything Blurt contains or is built with, and under which licence:
+
+- [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): the list for people, with every licence text.
+  A copy goes into the built extension, and the settings page links to it under **About Blurt**.
+- [sbom.cdx.json](sbom.cdx.json): the same list for programs, a software bill of materials in the
+  CycloneDX 1.6 format, with versions, checksums and what depends on what.
+
+Both are written by `npm run sbom` from `package-lock.json`, `models.json` and
+`third-party/components.json`; a test fails when they no longer match. In short:
+
+| What | Version | Licence | Where it ends up |
 |---|---|---|---|
-| @moonshine-ai/moonshine-wasm | 0.1.6 | MIT | Speech engine (WebAssembly), shipped in the extension |
-| vite | 8.4.6 | MIT | Development server and build (not shipped) |
+| @moonshine-ai/moonshine-wasm | 0.1.6 | MIT | Speech engine (WebAssembly), in the extension |
+| Compiled into the engine: ONNX Runtime | 1.23.2 | MIT | in the extension |
+| Compiled into the engine: Eigen | 3.4.0 | MPL-2.0 | in the extension |
+| Compiled into the engine: kaldi-native-fbank | 1.22.3 | Apache-2.0 | in the extension |
+| Compiled into the engine: KISS FFT | 131.1.0 | BSD-3-Clause | in the extension |
+| Compiled into the engine: nlohmann/json | 3.11.3 | MIT | in the extension |
+| Compiled into the engine: UTF8-CPP | | BSL-1.0 | in the extension |
+| Compiled into the engine: utf8proc | 2.9.0 | MIT and Unicode data licence | in the extension |
+| Compiled into the engine: cpp-annote, with pyannote community-1 data | | MIT; data CC-BY-4.0 | in the extension (not used by Blurt) |
+| Compiled into the engine: Silero VAD model | | MIT | in the extension |
+| Compiled into the engine: Emscripten's library code (musl, LLVM libc++) | 4.0.8 | MIT or NCSA; MIT; Apache-2.0 with LLVM exception | in the extension |
+| What ONNX Runtime is built from: Abseil, Protocol Buffers, FlatBuffers, Microsoft GSL, SafeInt, ONNX, date, Boost.Mp11, RE2 | see the notices | Apache-2.0, BSD-3-Clause, MIT, BSL-1.0 | in the extension, as far as the engine's build kept them |
+| Moonshine speech models (Base, Small Streaming, Medium Streaming; English) | | MIT | downloaded by each person, not in the extension |
+| vite | 8.4.6 | MIT | Development server and build; a few lines of helper code are in the extension |
 | typescript | 7.1.2 | Apache-2.0 | Type checking (not shipped) |
 | @types/node | 26.6.12 | MIT | Types for the scripts (not shipped) |
 
-The speech engine contains further libraries: ONNX Runtime (MIT), Eigen (MPL-2.0),
-kaldi-native-fbank (Apache-2.0), KISS FFT (BSD-3-Clause), nlohmann/json (MIT), UTF8-CPP (BSL-1.0),
-utf8proc (MIT). The Moonshine English and streaming model weights are MIT. The full notices come
-with the licence page in Phase 3.
+What is inside the engine was read from the engine's own source at version 0.1.6 and from names
+found in its WebAssembly file; the notices say for each part how it is known. When the engine is
+updated, `npm run sbom` stops until `third-party/components.json` has been checked against the
+new version.
+
+Not established: the terms under which recordings made with Windows' built-in voices (the twelve
+phrases in `eval/smoke`) may be passed on. They are test material and not part of the extension.
+
+## Author and licence
+
+Blurt was created by Rene Radojcic.
+
+Copyright (c) 2026 Rene Radojcic. Blurt's own code is released under the MIT licence; see
+[LICENSE](LICENSE). The parts made by others keep their own licences; see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

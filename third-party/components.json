@@ -1,0 +1,379 @@
+{
+  "about": "Everything Blurt uses that package-lock.json and models.json cannot describe by themselves: who made Blurt, what is compiled into the speech engine, and the tools on the developer's computer. scripts/sbom.ts reads this file. Each fact was read from the source named in 'source' at the version given; 'evidence' says how it is known that the part is in the engine.",
+
+  "project": {
+    "name": "Blurt",
+    "creator": "Rene Radojcic",
+    "copyright": "Copyright (c) 2026 Rene Radojcic",
+    "license": "MIT",
+    "repository": "https://github.com/matrx2000/Blurt",
+    "usedBy": [
+      {
+        "name": "SiteJanitor",
+        "url": "https://github.com/matrx2000/SiteJanitor",
+        "how": "shows Blurt's microphone button inside its own side panel (Firefox)"
+      }
+    ]
+  },
+
+  "npm": {
+    "@moonshine-ai/moonshine-wasm": {
+      "shipped": "The speech engine: its script files and its WebAssembly file are in the extension.",
+      "copyright": "Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)",
+      "source": "https://github.com/moonshine-ai/moonshine/tree/v0.1.6",
+      "licenseFile": "moonshine.txt",
+      "licenseNote": "Excerpt of the LICENSE file of moonshine-ai/moonshine v0.1.6: its introduction and Section 1 (MIT). Section 2, the Moonshine Community License, covers only speech models Blurt does not use and is left out.",
+      "changed": "Blurt's build rewrites two places in the engine's loader script (moonshine.mjs) that build functions from text into ordinary functions doing the same steps (scripts/no-text-code.ts). The WebAssembly file is unchanged."
+    },
+    "vite": {
+      "shipped": "A few lines of Vite's helper code for loading script files are in the built pages. Vite itself is not.",
+      "copyright": "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors",
+      "licenseFile": "vite.txt"
+    },
+    "rolldown": {
+      "shipped": "A few lines of Rolldown's helper code for joining script files are in the built scripts. Rolldown itself is not.",
+      "copyright": "Copyright (c) 2024-present VoidZero Inc. & Contributors",
+      "licenseFile": "rolldown.txt"
+    }
+  },
+
+  "engine": {
+    "parent": "@moonshine-ai/moonshine-wasm",
+    "about": "Compiled into the engine's WebAssembly file (moonshine.wasm), which the extension ships unchanged. Read from the engine's source at v0.1.6 (core/CMakeLists.txt, core/third-party, scripts/build-ort-wasm.sh) and from names found in the file itself.",
+    "components": [
+      {
+        "id": "onnxruntime",
+        "name": "ONNX Runtime",
+        "version": "1.23.2",
+        "license": "MIT",
+        "copyright": "Copyright (c) Microsoft Corporation",
+        "source": "https://github.com/microsoft/onnxruntime/tree/v1.23.2",
+        "purl": "pkg:github/microsoft/onnxruntime@v1.23.2",
+        "licenseFile": "onnxruntime.txt",
+        "note": "Runs the speech models. Built by the engine's makers as a cut-down ('minimal') build for WebAssembly.",
+        "evidence": "Version pinned in scripts/ort-build-common.sh; named throughout the file."
+      },
+      {
+        "id": "cpp-annote",
+        "name": "cpp-annote",
+        "version": "as included in Moonshine 0.1.6",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 Useful Sensors, Inc. (dba Moonshine AI)",
+        "source": "https://github.com/moonshine-ai/cpp-annote",
+        "purl": "pkg:github/moonshine-ai/cpp-annote",
+        "licenseFile": "cpp-annote.txt",
+        "note": "Tells speakers apart. Blurt does not use this part of the engine.",
+        "evidence": "Listed in core/CMakeLists.txt; named in the file."
+      },
+      {
+        "id": "pyannote-community-1-data",
+        "type": "data",
+        "name": "pyannote speaker-diarization-community-1 (settings and scoring data)",
+        "version": "as included in Moonshine 0.1.6",
+        "license": "CC-BY-4.0",
+        "copyright": "pyannote.ai",
+        "source": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+        "purl": "pkg:huggingface/pyannote/speaker-diarization-community-1",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "note": "Data for cpp-annote, turned into program code by the engine's makers (core/cpp-annote/src/community1_cpp_annote_embedded.cpp). Blurt does not use it. The licence is as stated in the engine's core/cpp-annote/README.md; the model's own page needs a sign-in and was not read.",
+        "evidence": "Named in the file ('pyannote/speaker-diarization-community-1')."
+      },
+      {
+        "id": "silero-vad",
+        "type": "machine-learning-model",
+        "name": "Silero VAD (voice activity model)",
+        "version": "b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2020-present Silero Team",
+        "source": "https://github.com/snakers4/silero-vad/tree/b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+        "purl": "pkg:github/snakers4/silero-vad@b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+        "licenseFile": "silero-vad.txt",
+        "note": "Tells speech from silence. Converted to ONNX Runtime's own file format by the engine's makers and built into the engine (scripts/generate-silero-vad-data.py).",
+        "evidence": "core/silero-vad-model-data.h; named in the file."
+      },
+      {
+        "id": "eigen",
+        "name": "Eigen",
+        "version": "3.4.0",
+        "license": "MPL-2.0",
+        "copyright": "The Eigen authors; each source file names its own (among them Gael Guennebaud and Benoit Jacob)",
+        "source": "https://github.com/moonshine-ai/moonshine/tree/v0.1.6/core/third-party/Eigen",
+        "purl": "pkg:gitlab/libeigen/eigen@3.4.0",
+        "licenseFile": "MPL-2.0.txt",
+        "note": "Matrix arithmetic for cpp-annote. The engine's makers include only the files under MPL-2.0. The source code is at the address given here and at https://gitlab.com/libeigen/eigen.",
+        "evidence": "Listed in core/CMakeLists.txt (EIGEN_MPL2_ONLY)."
+      },
+      {
+        "id": "kaldi-native-fbank",
+        "name": "kaldi-native-fbank",
+        "version": "1.22.3",
+        "license": "Apache-2.0",
+        "copyright": "Copyright (c) 2022 Xiaomi Corporation (authors: Fangjun Kuang), and the other authors named in its source files",
+        "source": "https://github.com/csukuangfj/kaldi-native-fbank/tree/v1.22.3",
+        "purl": "pkg:github/csukuangfj/kaldi-native-fbank@v1.22.3",
+        "licenseFile": "Apache-2.0.txt",
+        "note": "Turns sound into the numbers a model reads, for cpp-annote. It has no NOTICE file.",
+        "evidence": "Listed in core/CMakeLists.txt."
+      },
+      {
+        "id": "kissfft",
+        "name": "KISS FFT",
+        "version": "131.1.0",
+        "license": "BSD-3-Clause",
+        "copyright": "Copyright (c) 2003-2010 Mark Borgerding. All rights reserved.",
+        "source": "https://github.com/mborgerding/kissfft/tree/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+        "purl": "pkg:github/mborgerding/kissfft@febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+        "licenseFile": "kissfft.txt",
+        "note": "Splits sound into its frequencies, for kaldi-native-fbank.",
+        "evidence": "Listed in core/CMakeLists.txt."
+      },
+      {
+        "id": "nlohmann-json",
+        "name": "JSON for Modern C++ (nlohmann/json)",
+        "version": "3.11.3",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2013-2022 Niels Lohmann",
+        "source": "https://github.com/nlohmann/json/tree/v3.11.3",
+        "purl": "pkg:github/nlohmann/json@v3.11.3",
+        "licenseFile": "nlohmann-json.txt",
+        "note": "Reads settings files. Used by the engine and by ONNX Runtime.",
+        "evidence": "core/third-party/nlohmann; the version number is in names found in the file."
+      },
+      {
+        "id": "utfcpp",
+        "name": "UTF8-CPP",
+        "version": "as included in Moonshine 0.1.6",
+        "license": "BSL-1.0",
+        "copyright": "Copyright 2006 Nemanja Trifunovic; Copyright 2018 Nemanja Trifunovic",
+        "source": "https://github.com/nemtrif/utfcpp",
+        "purl": "pkg:github/nemtrif/utfcpp",
+        "licenseFile": "BSL-1.0.txt",
+        "note": "Handles text with letters outside plain English.",
+        "evidence": "core/third-party/utf-8, listed in core/CMakeLists.txt."
+      },
+      {
+        "id": "utf8proc",
+        "name": "utf8proc",
+        "version": "2.9.0",
+        "license": "MIT AND Unicode-DFS-2015",
+        "copyright": "Copyright (c) 2014-2021 by Steven G. Johnson, Jiahao Chen, Tony Kelman, Jonas Fonseca, and other contributors listed in the git history; Copyright (c) 2009, 2013 Public Software Group e. V., Berlin, Germany; Unicode data: Copyright (c) 1991-2007 Unicode, Inc.",
+        "source": "https://github.com/JuliaStrings/utf8proc/tree/v2.9.0",
+        "purl": "pkg:github/juliastrings/utf8proc@v2.9.0",
+        "licenseFile": "utf8proc.txt",
+        "note": "Knows the letters of all languages, for the engine's text-to-speech part, which Blurt does not use.",
+        "evidence": "core/third-party/utf8proc, linked in core/CMakeLists.txt."
+      },
+      {
+        "id": "emscripten",
+        "name": "Emscripten (its script and its basic library code)",
+        "version": "4.0.8",
+        "license": "MIT OR NCSA",
+        "copyright": "Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file.",
+        "source": "https://github.com/emscripten-core/emscripten/tree/4.0.8",
+        "purl": "pkg:github/emscripten-core/emscripten@4.0.8",
+        "licenseFile": "emscripten.txt",
+        "note": "The tool that turned the engine's C++ into WebAssembly. It wrote the loader script (moonshine.mjs) and put its own basic library code into the engine; that code includes the two entries below.",
+        "evidence": "The engine's README names this version; its folder names are in the file."
+      },
+      {
+        "id": "musl",
+        "parent": "emscripten",
+        "name": "musl libc (as included in Emscripten 4.0.8)",
+        "version": "as included in Emscripten 4.0.8",
+        "license": "MIT",
+        "copyright": "Copyright © 2005-2020 Rich Felker, et al.",
+        "source": "https://github.com/emscripten-core/emscripten/tree/4.0.8/system/lib/libc/musl",
+        "licenseFile": "musl.txt",
+        "note": "The standard C library.",
+        "evidence": "Emscripten builds every program with it; not checked in the file itself."
+      },
+      {
+        "id": "llvm-runtime",
+        "parent": "emscripten",
+        "name": "LLVM libc++, libc++abi and compiler-rt (as included in Emscripten 4.0.8)",
+        "version": "as included in Emscripten 4.0.8",
+        "license": "Apache-2.0 WITH LLVM-exception",
+        "copyright": "The LLVM project's contributors; older parts: Copyright (c) 2009-2019 by the contributors listed in CREDITS.TXT",
+        "source": "https://github.com/emscripten-core/emscripten/tree/4.0.8/system/lib",
+        "licenseFile": "llvm.txt",
+        "licenseNote": "The licence file of libc++. Those of libc++abi and compiler-rt are the same text with their own name in it.",
+        "note": "The standard C++ library and compiler support code.",
+        "evidence": "libc++abi's folder name is in the file; the other two are built into every C++ program by Emscripten."
+      }
+    ]
+  },
+
+  "onnxruntime": {
+    "parent": "onnxruntime",
+    "about": "What ONNX Runtime 1.23.2 is built from, by its own list (cmake/deps.txt and cmake/external/onnxruntime_external_deps.cmake at v1.23.2). The engine uses a cut-down build, and how much of each part the build kept cannot be seen from outside; 'evidence' says which are named in the file.",
+    "components": [
+      {
+        "id": "abseil-cpp",
+        "name": "Abseil",
+        "version": "20250512.0",
+        "license": "Apache-2.0",
+        "copyright": "The Abseil Authors",
+        "source": "https://github.com/abseil/abseil-cpp/tree/20250512.0",
+        "purl": "pkg:github/abseil/abseil-cpp@20250512.0",
+        "licenseFile": "Apache-2.0.txt",
+        "note": "It has no NOTICE file.",
+        "evidence": "Named in the file."
+      },
+      {
+        "id": "protobuf",
+        "name": "Protocol Buffers",
+        "version": "21.12",
+        "license": "BSD-3-Clause",
+        "copyright": "Copyright 2008 Google Inc. All rights reserved.",
+        "source": "https://github.com/protocolbuffers/protobuf/tree/v21.12",
+        "purl": "pkg:github/protocolbuffers/protobuf@v21.12",
+        "licenseFile": "protobuf.txt",
+        "evidence": "Named in the file."
+      },
+      {
+        "id": "flatbuffers",
+        "name": "FlatBuffers",
+        "version": "23.5.26",
+        "license": "Apache-2.0",
+        "copyright": "Copyright 2014 Google Inc. All rights reserved.",
+        "source": "https://github.com/google/flatbuffers/tree/v23.5.26",
+        "purl": "pkg:github/google/flatbuffers@v23.5.26",
+        "licenseFile": "Apache-2.0.txt",
+        "note": "Reads the model files. It has no NOTICE file.",
+        "evidence": "ONNX Runtime's list; the model files are in this format."
+      },
+      {
+        "id": "gsl",
+        "name": "Microsoft GSL (Guidelines Support Library)",
+        "version": "4.0.0",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2015 Microsoft Corporation. All rights reserved.",
+        "source": "https://github.com/microsoft/GSL/tree/v4.0.0",
+        "purl": "pkg:github/microsoft/gsl@v4.0.0",
+        "licenseFile": "gsl.txt",
+        "evidence": "Named in the file."
+      },
+      {
+        "id": "safeint",
+        "name": "SafeInt",
+        "version": "3.0.28",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2018 Microsoft",
+        "source": "https://github.com/dcleblanc/SafeInt/tree/3.0.28",
+        "purl": "pkg:github/dcleblanc/safeint@3.0.28",
+        "licenseFile": "safeint.txt",
+        "evidence": "Named in the file."
+      },
+      {
+        "id": "eigen-onnxruntime",
+        "name": "Eigen (ONNX Runtime's copy)",
+        "version": "1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+        "license": "MPL-2.0",
+        "copyright": "The Eigen authors; each source file names its own",
+        "source": "https://github.com/eigen-mirror/eigen/tree/1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+        "purl": "pkg:github/eigen-mirror/eigen@1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+        "licenseFile": "MPL-2.0.txt",
+        "note": "ONNX Runtime uses it to spread work over processor threads. The source code is at the address given here.",
+        "evidence": "Named in the file."
+      },
+      {
+        "id": "onnx",
+        "name": "ONNX",
+        "version": "1.18.0",
+        "license": "Apache-2.0",
+        "copyright": "ONNX Project Contributors",
+        "source": "https://github.com/onnx/onnx/tree/v1.18.0",
+        "purl": "pkg:github/onnx/onnx@v1.18.0",
+        "licenseFile": "Apache-2.0.txt",
+        "note": "It has no NOTICE file.",
+        "evidence": "Named in the file."
+      },
+      {
+        "id": "date",
+        "name": "date (Howard Hinnant)",
+        "version": "3.0.1",
+        "license": "MIT",
+        "copyright": "Howard Hinnant and the other authors named in its source files",
+        "source": "https://github.com/HowardHinnant/date/tree/v3.0.1",
+        "purl": "pkg:github/howardhinnant/date@v3.0.1",
+        "licenseFile": "date.txt",
+        "evidence": "ONNX Runtime's list only; not found by name in the file."
+      },
+      {
+        "id": "mp11",
+        "name": "Boost.Mp11",
+        "version": "1.82.0",
+        "license": "BSL-1.0",
+        "copyright": "Copyright 2015 Peter Dimov, and the other authors named in its source files",
+        "source": "https://github.com/boostorg/mp11/tree/boost-1.82.0",
+        "purl": "pkg:github/boostorg/mp11@boost-1.82.0",
+        "licenseFile": "BSL-1.0.txt",
+        "evidence": "ONNX Runtime's list only; not found by name in the file."
+      },
+      {
+        "id": "re2",
+        "name": "RE2",
+        "version": "2024-07-02",
+        "license": "BSD-3-Clause",
+        "copyright": "Copyright (c) 2009 The RE2 Authors. All rights reserved.",
+        "source": "https://github.com/google/re2/tree/2024-07-02",
+        "purl": "pkg:github/google/re2@2024-07-02",
+        "licenseFile": "re2.txt",
+        "evidence": "ONNX Runtime's list only; not found by name in the file."
+      }
+    ]
+  },
+
+  "models": {
+    "about": "The speech models. Not in the extension: each person downloads one from download.moonshine.ai on the settings page (unless the extension was built with --bundle-models). Files, sizes and SHA-256 sums are in models.json.",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)",
+    "source": "https://github.com/moonshine-ai/moonshine/blob/v0.1.6/LICENSE",
+    "licenseFile": "moonshine.txt",
+    "note": "The engine's LICENSE file says that all streaming speech-to-text models and all English-language models are under the MIT licence. The three models here are English."
+  },
+
+  "tools": {
+    "about": "Programs on the developer's computer that are neither in package-lock.json nor in the extension.",
+    "components": [
+      {
+        "id": "nodejs",
+        "name": "Node.js",
+        "version": "26.15.1",
+        "license": "MIT",
+        "source": "https://github.com/nodejs/node",
+        "purl": "pkg:github/nodejs/node@v26.15.1",
+        "note": "Runs the build, the tests and the evaluation. Node.js contains further parts under their own licences; see its LICENSE file."
+      },
+      {
+        "id": "npm",
+        "name": "npm",
+        "version": "11.21.3",
+        "license": "Artistic-2.0",
+        "source": "https://github.com/npm/cli",
+        "purl": "pkg:npm/npm@11.21.3",
+        "note": "Fetches the packages in package-lock.json."
+      },
+      {
+        "id": "web-ext",
+        "name": "web-ext",
+        "version": "whichever version npx fetches",
+        "license": "MPL-2.0",
+        "source": "https://github.com/mozilla/web-ext",
+        "purl": "pkg:npm/web-ext",
+        "note": "Mozilla's tool for signing the Firefox add-on. Only needed for signing; fetched by npx when the command in the README is run."
+      }
+    ]
+  },
+
+  "material": [
+    {
+      "name": "Icons (src/ext/icon.svg and src/ext/public/icons)",
+      "note": "Made for Blurt; under Blurt's own licence."
+    },
+    {
+      "name": "Test recordings (eval/smoke)",
+      "note": "Twelve short English phrases, made for Blurt with the synthetic voices built into Windows (Microsoft). They are in the repository for the tests and are not part of the extension."
+    }
+  ]
+}

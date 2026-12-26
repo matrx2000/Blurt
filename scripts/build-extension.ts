@@ -14,10 +14,13 @@ import { build } from 'vite';
 import { modelById } from '../src/engine/models.ts';
 import { EMBEDDERS } from '../src/ext/embed-protocol.ts';
 import { noTextCode, textCodeIn, withoutTextCode } from './no-text-code.ts';
+import { inventory, noticesText } from './sbom.ts';
 
 type Browser = 'chrome' | 'firefox';
 
 const root = path.resolve(import.meta.dirname, '..');
+/** Who made Blurt and where it lives; kept in third-party/components.json. */
+const project = inventory(root).components.project;
 const source = path.join(root, 'src', 'ext');
 const version = (JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string }).version;
 const bundled = (process.argv.find((arg) => arg.startsWith('--bundle-models='))?.split('=')[1] ?? '')
@@ -75,6 +78,10 @@ for (const browser of ['chrome', 'firefox'] as const) {
   checkScripts(out);
 
   fs.writeFileSync(path.join(out, 'manifest.json'), `${JSON.stringify(manifest(browser), null, 2)}\n`);
+  // Blurt's licence and the licences of everything inside the extension go with it; the settings
+  // page links to both. The mark at the start tells the browser that the text is UTF-8.
+  fs.writeFileSync(path.join(out, 'LICENSE.txt'), `\uFEFF${fs.readFileSync(path.join(root, 'LICENSE'), 'utf8')}`);
+  fs.writeFileSync(path.join(out, 'THIRD-PARTY-NOTICES.txt'), `\uFEFF${noticesText(root)}`);
   for (const model of bundled) {
     fs.cpSync(path.join(root, 'models', model.id), path.join(out, 'models', model.id), { recursive: true });
   }
@@ -87,6 +94,7 @@ function manifest(browser: Browser): Record<string, unknown> {
     name: 'Blurt',
     version,
     description: 'Hold, speak, release: your words are typed into the text field. Speech is turned into text on your computer; nothing is sent anywhere.',
+    homepage_url: project.repository,
     icons: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' },
     action: { default_title: browser === 'chrome' ? 'Blurt settings' : 'Show or hide the Blurt panel', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' } },
     options_ui: { page: 'options.html', open_in_tab: true },
@@ -111,6 +119,9 @@ function manifest(browser: Browser): Record<string, unknown> {
   }
   return {
     ...common,
+    // Shown by Firefox as the add-on's maker. Chrome has no such entry for a person's name.
+    author: project.creator,
+    developer: { name: project.creator, url: project.repository },
     background: { scripts: ['background.js'] },
     permissions: ['storage'],
     // Holds microphone and model. Firefox gives an add-on the microphone only in a visible panel.

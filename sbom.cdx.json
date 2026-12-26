@@ -1,0 +1,3811 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3f56e875-6053-5013-854f-6c7cbc189b83",
+  "version": 1,
+  "metadata": {
+    "authors": [
+      {
+        "name": "Rene Radojcic"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:github/matrx2000/blurt@0.1.0",
+      "name": "Blurt",
+      "version": "0.1.0",
+      "description": "Blurt: hold, speak English, release, and the text is typed into the field. All recognition runs on the device.",
+      "authors": [
+        {
+          "name": "Rene Radojcic"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2026 Rene Radojcic",
+      "purl": "pkg:github/matrx2000/blurt@0.1.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/matrx2000/Blurt"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "blurt:written-by",
+        "value": "scripts/sbom.ts (npm run sbom)"
+      },
+      {
+        "name": "blurt:notices-for-people",
+        "value": "THIRD-PARTY-NOTICES.md"
+      },
+      {
+        "name": "blurt:used-by",
+        "value": "SiteJanitor (https://github.com/matrx2000/SiteJanitor): shows Blurt's microphone button inside its own side panel (Firefox)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40moonshine-ai/moonshine-wasm@0.1.6",
+      "group": "@moonshine-ai",
+      "name": "moonshine-wasm",
+      "version": "0.1.6",
+      "scope": "required",
+      "description": "The speech engine: its script files and its WebAssembly file are in the extension.",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "28808447385da88c39ab117b833a986b5811dba86678d10bae4bc7a8200c0ca3590c9a5dad7a692b62b6d2b03f40fff0f73a61de5842afa78fbc13cc68c4c11e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)",
+      "purl": "pkg:npm/%40moonshine-ai/moonshine-wasm@0.1.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@moonshine-ai/moonshine-wasm/-/moonshine-wasm-0.1.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/moonshine-ai/moonshine/tree/v0.1.6"
+        }
+      ],
+      "pedigree": {
+        "notes": "Blurt's build rewrites two places in the engine's loader script (moonshine.mjs) that build functions from text into ordinary functions doing the same steps (scripts/no-text-code.ts). The WebAssembly file is unchanged."
+      },
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "in the extension"
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/moonshine.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40oxc-project/types@0.164.0",
+      "group": "@oxc-project",
+      "name": "types",
+      "version": "0.164.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d498c470fef41dec56c2ac95729ac09639267ae3ee5f8e796b2894aea9db5c4b7735e37f374faac429259f71b2c1c73277adb94df9aba98de7c282f228eeabea"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40oxc-project/types@0.164.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.164.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-android-arm-eabi",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "60c8cc826a9ffe793eb73a36b8a3e682076e1b8129f4f539e50f67785a68d5bdb6a6d2c4974f8e8f0c38a4f87db85688ec49fbca57d7fd1521f5653a4411aaeb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-android-arm64",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "02ba7f43bdca0a09cace8aff998c497bbf84bf777a68efa17642b5f037482cd440349fb5dccb84e465ba6f59ac3dae7a1a5b1e96bf9620830882f5acc1b1ae32"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-darwin-arm64",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "91472b96beb4d774c5ce390ce2d7197cf1511114e7d91b0682b3a37710823eba75427c750d73777f00100c0b5f3bb8b62b3a7372755cf74612788dfff0a1c685"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-darwin-x64",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "df234f4f6153c221017647af1dd5cab4ff1ad10eafa0852b49014f1289632923c9604519c9b18a916335b0ec5b9290bb33118a11fc7b42321937416377529058"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-freebsd-x64",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "efa933f3dfa224073906c081f7f975fae0f4fce713004b36b1f603e5c86a673608f0d769b7ca26458ae1e4f9177f1ed91ad74b8ffd1000f392bcc10a8939d560"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-arm-gnueabihf",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f1c2a1491a01c7e95996c482db02e6c4561165376114bf62da76e65fb5fcef2577ab4ebce0b26e57f0462d77de81e2eae540d8e08e1a68488c931de145a66197"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-arm64-gnu",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "52a414e7e49bd4fcfaf4ec25d1a3963c5cb47759f71c028ce5a5404f0da71f7229a1991f322f7aa79bc946d8c9c443df3d1680defe4a764bb51316de33b946d0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-arm64-musl",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8b51731c0ff3634dd18b4d5ec4e54e8df0c41a7d9a81b24559c56351daf5ddd1877e82e4e8be0efec37fddec81061b452643da98a62896ce59d9f20593b1a89c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-ppc64-gnu",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d988fd6898576545e383cdf678b81dab1d4c16ab0b58b0b4dbce5b24e3c393cc72c0d68332a528fa10e1825c03034fec8f6e54d11cc1ef01990716c71962b1ba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-s390x-gnu",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b7750b5309a230e9c263f83b165a8624c6e388d6742f425cc03f4b2907e8f94395802d84612b5ba6d4bb1340a4caab8d02fd51b952127cb82390bc8da3d28897"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-x64-gnu",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "63d45eedee1a55f03f95f81531b6cc6fdf83d9de24673aa7233d44a5f337f1a9c8bb3d9f1354e426dfb5e37a1763baaf3a4fa5c9507196305759a5917546650a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-linux-x64-musl",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3b17a126ffaf2b52660fde7468327ad1276e9f3456817b37084bb42fb4d239b10df4a2df2ba8afb33376b7b53e632779a052bb96d9247dddc801d8a8e6dae227"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-openharmony-arm64",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "45ac4464eea2e76ba2c29c92c8fb47b6dfb9a62cb1086b8afb7c0a891efdad8a446bc4b4ff8724438e7cf66f3285166e456b99a3c26c99f853fcb0c5f066cb08"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-wasm32-wasi",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "60d6c27d1b729403044247e59ab4285179a4989d65511bbf166ed2587c373dbdd94619c588e73831afb9effa87185dad8907ce5bfdc9ee0524eb11e9cf0d4c6b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-win32-arm64-msvc",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f2c145052ce1ff51ce1f7d662b696f8d52ac581fe7592f12a7157f5a668912cbe1af6c50e2e98f9276ad636bc354f96afcbf289bae5d199c910e59f3e60c03d5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.6.0",
+      "group": "@rolldown",
+      "name": "binding-win32-x64-msvc",
+      "version": "1.6.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2d05b275e432a5891d5e415e395aa1cefa9a8c0b225466947703926b89688f062fd7b48d0a97a520f84b793899b77b2ea9ef12124d6da2295b030efb837a5103"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.1.2",
+      "group": "@rolldown",
+      "name": "pluginutils",
+      "version": "1.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f6bd5c0ed0f44f134117d955a16dd78f6f71cbe2beeb9f35c3848dfbec29a820e9f8f1bb8ba84bd6253a1f7a71cb450b900a402da867e2cf2ebcdfc0b0a00858"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/node@26.6.12",
+      "group": "@types",
+      "name": "node",
+      "version": "26.6.12",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "87aeacd1e04e5377edd74887e38e6fcf9c6420dafba714ada98530aca0ec4cf952157f1ca6bf7936f3cbefffc45d1652587012e65850329fac4563b96b7b5e5e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@26.6.12",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-aix-ppc64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-aix-ppc64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "62c36065af86ce7a94e38a8b799822c51edcc120893bd587b88d1b7fb0ad3d5f19d649dfcf2e64214fc8f8fe5be012ed34d2f2cfa3806c31cbcc214dfa324ba6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-aix-ppc64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-android-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-android-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9f63f254e9e526d538bea5718b65370e49c870a8ee1b01a05c188e8e8dd43a61768ac2b76b5e226464de3418d465219c99a536b7c381b845ceb6ade83efe48ab"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-android-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-darwin-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-darwin-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "44e56087c76d8a9a1910f17ff624f42978e649862a12f264134959d38842397b8933b69a664fdcaa8ae48d34f14e0e5f94d3668139229c830a2eca3bc6ca9000"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-darwin-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-darwin-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-darwin-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "33a958a8ffd1464fd1eea842d7fd70e76f536bd8fec4f98f0b4ed556a25f7cf443712795ea06a916edf3ea4a63bfca6de43dee9238e89c6ece67eea569ae00f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-darwin-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-freebsd-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-freebsd-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1f05ea9e822a199c394ea920eab12b39fb362d2b2f403275f90c283d5555952e5423d99421cd3f87ec803ba82ebd29f8820f51a9f72fc4fda4708215e02c461b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-freebsd-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-freebsd-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-freebsd-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "aeb6f46fa74f020aaf2c2bbafddcfbfaeaf09a78a4a5695ba3b7fbe468d94cbd726733342938831f7a3edae2a8ad65b4536f84a141e7cc3c4c28a58e15707fd0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-freebsd-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-arm@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-arm",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1726a71f8fbf49aae1a8710a0e04c439b7cac68216025c8c0b0537ee0028658f52dc5cfa20eb6da974332f841669cda11998256cbc3c456c8d883714f6018ed1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-arm@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cead246047890b6dc37e01aa87c9aec4e2440213716d6a6c1e98f3d6249ec7bb0eee65f9b4666c2cf9881903bb22424f41834bc524115f8147a6f1f4f78b93d7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-loong64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-loong64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d0a486c1faa26d3b0b32f599ed8ee3a9935e1982e98bc72471b5bd51c9bdfe7bb222b6e8df4e537107290f0d02afe32ae7e2cd9c22f26018c0b2ab4e6fdab5df"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-loong64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-mips64el@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-mips64el",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5ce381b298477ddb13962e8ded813b36390456299d10006794cd6e79b808ee79263c97c936359cc7dfb2f7452728bfef63ac3ce17ae256d0a56724936f85544d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-mips64el@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-ppc64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-ppc64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dfdaa9e2fd0dc4be173264e9164b3a20c4a0b039899d7297085ed7fd041abf7b1a45d1130c8a9dd8254dfb3df3aff87dc72c25c12b77fddf967fb966727dd8a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-ppc64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-riscv64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-riscv64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0cba1988b2c6db4c743e28d227a74dcf1aebcf24cd452cf1839b49422b4fd64529ee7a0db9a660551d8b1819efd3fc19433bd3349659d4963901c72cbb918b5d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-riscv64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-s390x@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-s390x",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "40cdaac34afa8a90249e318ff8c02e74bcfc03a0163b2f8e9b2d0c23bb051917cfe17a9c1ce4ad64b4b82106b6e30c9f07a222944a348c19c4701a6621c470c9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-s390x@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-linux-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-linux-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2d2bff26d3793961426e9b51381525aa019a605d5fee817c8c30afad988621440965911f09623a40f5735772ffa3c6add0f6af3d2ceb8d585f50f76926f83472"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-linux-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-netbsd-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-netbsd-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "48875e941337133ee09ca44a5fb13e1b76a6459c4e7c53973411b5f9cb50da8d56c17bb5c6ff6f15425930db44a6198003e5ff927d6a3080ab6b712b7bac6707"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-netbsd-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-netbsd-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-netbsd-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d8045cd11715d82e19324e48198d85ec2c31406d74f61683a8a856fe2a6372ac1ca62ac103a1ec728f3415dd4112612c119671442351b0e4d80e6af2e219af8e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-netbsd-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-openbsd-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-openbsd-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ee318983838d4b9e440d9d5733d363021f0a333b35d9df19e43f5f3665d908435457dc3d0ec6d38bafadb89919cfe76ebffdaac06e0337fb808e5fc78e577f9b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-openbsd-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-openbsd-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-openbsd-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f5e57181659b1582a2b63d50756a281ae1ad9118bdfc6d2fa1191abf30d2a1f9c278a93ae9f193467a65efb268790beb414450bb635d6c4e96fb58223ba3299f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-openbsd-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-sunos-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-sunos-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a37f23ba95031fc43e244d62f02299538428e782d39a9c1779cd336a343d2ff871491fc2ffd3516166b5a1333928e0480223ca4e1c79cc258db3450d11f21e2e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-sunos-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-win32-arm64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-win32-arm64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ad7d38ca087227f8fe307793678b45f94106c49779a2edef37cfcc8443f51f2886c310f1f9d8ba016bfb8df429a415b92f7d5df5e22b68882423ae120f062214"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-win32-arm64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40typescript/typescript-win32-x64@7.1.2",
+      "group": "@typescript",
+      "name": "typescript-win32-x64",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "48d55d19a20eab526edc3c206c5a7a6603b798b8d1d8695abfc55991355c7e5df2ad55675395d72872c7cd236eb90ce1fde07bd80ffe7a4a9e277bebf287ef81"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40typescript/typescript-win32-x64@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/detect-libc@2.1.2",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "06d8f604e38ef37a375b21f9f5ef0c817b3111055c6ab9143a9118aee6c1d2eaf09cdd74c90dfae2bb22072535d67665a966199b4e62fe87fb8a8e26ce2841b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/detect-libc@2.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/fdir@6.5.0",
+      "name": "fdir",
+      "version": "6.5.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b486d8b596ee70eb340511aa3c992c84951874bf920c7edd54cf208f2f84469dd60148cb105244fb4da46a7c87b708d63a7c2b298062c0098cd29e242c90275e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fdir@6.5.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/fsevents@2.3.3",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e71a037d7f9f2fb7da0139da82658fa5b16dc21fd1efb5a630caaa1c64bae42defbc1d181eb805f81d58999df8e35b4c8f99fade4d36d765cda09c339617df43"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fsevents@2.3.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss@1.33.0",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5a4503ae88ee26cd3192019fdae756c5adf21814713edc54901efd8ba68264b46073b3ccf1f65ef53a2c7cf0dcbc4a5065bb850129c762644b04b51b98b38820"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "804a514da94a768b29e016fca96b5cda23a013949e2079694b5ba9f5b16adb003262197551d4ce6d88877bdf3310cf5242f4a8a906752100f424da60dcc979a6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "49c89acfc79e9cd4ca9fd6f7b7bfb1af48a94e9f58c4a418e27a704379ab46e2f404054704bc99c687e168a04056dce6b5167fcd3ca8d3fb68e01d6e586fc38e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "67950f031ceb8e558d3721b2ea2eb9709cf3be02790f74fac0cbecfa05a963d77ba9184036bc6a029e8b871220661584c35f117c94c6711c63b8b201afe9bc5d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "41033f4e2fe141a8c9c0263e4625ae099f6c76d23f5d093b9c32b9bc2f2491dc22c5ecce94382f0f1efe453f908cae857054f8329b2ea019c7228fcedd2b5146"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "37b15505eea24b6e0c94ce91ff84414f11a14217991aceed890f54df652d17be4dccfe50ef158f46a2c108ac65450464deb6358c220f2f3c7b5b33a1b942112d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8f6bff8ad9b2e0794dc6573abe829762006a362d0d8362d2860e33ec6b9fa4482cd393fedacb815728bd23a607ab9ba8545c7d1138a7dde08484b5725c64272a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ca23b944e32e6108176c2eb4ca3654e4261215918a5cbd071404d7b7d987267d7ecd6e79a02b4c23d35f7158582cc1432fb815ee804fa27fc498c3068363afb5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6abf89bbb2e670dd09a381692f88691726f0346f7fdc0fc1af9296da7da3c8e0e0dcc1195da0d800375e9a8352f810cd7cc80abf29492e3e12e6dc9101cb6e02"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4588986e4a24c34b6b7caaaacdf179e658229f010fac3dce2437d3b89cc5b3530aea21670de9dacf57ea2cbb57e084c6dce92d2505ce7936b0d5ac2b0409593f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d4af8c3df2d2155a69873a5d6df92195693ac01ad339b0734b64fa75bd743cd399811f46a15b005b3c0dcae8546186d3a76de3fb846b9dc7ee8d9e2e0335efc0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3a5108083c7f5e5d05a92a786ebcbccc59c2bc6a628371a5e200aabaf6301eea892840b5fa7f4d8039e216fa871a632fd5992a0c9ac3a8a292ca44c35fe7a1b8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/nanoid@3.3.20",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/nanoid@3.3.20",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/napi-windows-process-start-time@0.1.0",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cc7c61ccab0816edde95c877785c3af5611419cefd0c585b7379c3fd610ecd62ffa4514b6515b5dc41e7b8ed1cfb46239dc139b82692f48087c4e05791beaf3f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/napi-windows-process-start-time@0.1.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool, for one kind of computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/picocolors@1.1.1",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c5c787dac9e1b5be4cf658aa0ec984c39ea57b7efa993664117fe311bfd1c4d1727a036e97b78db250973fd1438ff2dcbb45fc284c8c71e3f69eda5a1eb0c454"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/picocolors@1.1.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/picomatch@4.0.7",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a9c26ef3c436216a89b030f9dbd24a31dc069bf76f2275b81ef427470887f49b62849bf318eb1c0ed1c4df1d6904a794393cac43c91598b9c9da426eef285c18"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/picomatch@4.0.7",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/postcss@8.5.35",
+      "name": "postcss",
+      "version": "8.5.35",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "05c3b60084eb99c2cc4fd13a78f31e3c5d9bf3320eddb0d0af07288e7099167709d15e5c7484d2d3d4ce493ee68f5c26fe508230f9b0918517de4639cdd2e27c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/postcss@8.5.35",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/rolldown@1.6.0",
+      "name": "rolldown",
+      "version": "1.6.0",
+      "scope": "required",
+      "description": "A few lines of Rolldown's helper code for joining script files are in the built scripts. Rolldown itself is not.",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1f40b9bc450a36749ff91136640c7854730e5fcb5a5955f04da4135d5be5b8ac49c9ec3f2017b22be5b3008a1b9380a457b4469316f8dd2567820a6c9383b731"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2024-present VoidZero Inc. & Contributors",
+      "purl": "pkg:npm/rolldown@1.6.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/rolldown/-/rolldown-1.6.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool; a little of its helper code is in the extension"
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/rolldown.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/source-map-js@1.3.0",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/source-map-js@1.3.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/tinyglobby@0.2.17",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c1747f758a5ca8a99f5a911d66388a24ec023459dd0f40cc9eb5bf7188d51adb449017d581c2c51e836b963e3b9a339589cf72c8dbbae5a96c805e0d4324dada"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tinyglobby@0.2.17",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/typescript@7.1.2",
+      "name": "typescript",
+      "version": "7.1.2",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "71d420cbdcde643f7f3b7dc381e091991082d8aae775fc32dbc23f884dec9a221ef789d72315473874d60dafee545397563b1495ce8858082d9fb706015204a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/typescript@7.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/undici-types@8.9.0",
+      "name": "undici-types",
+      "version": "8.9.0",
+      "scope": "excluded",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2930f2453617f2c5a629702290f1c74b273adc244f11331cb728ca16ea5c0ba3812d74f7c6c3747bd685ee6fa6217bad156a545ee79db68c06ee22cece9d2442"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/undici-types@8.9.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vite@8.4.6",
+      "name": "vite",
+      "version": "8.4.6",
+      "scope": "required",
+      "description": "A few lines of Vite's helper code for loading script files are in the built pages. Vite itself is not.",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6f5cf4cc425b901d3765ec39881d490611038dfba4b7f5bca523327defa7917b7a1f912dc2cf1030daeea67bb6fac6efcbccf01e65bb1dee3b0eb6174a0a5d03"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors",
+      "purl": "pkg:npm/vite@8.4.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/vite/-/vite-8.4.6.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "build tool; a little of its helper code is in the extension"
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/vite.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/microsoft/onnxruntime@v1.23.2",
+      "name": "ONNX Runtime",
+      "version": "1.23.2",
+      "scope": "required",
+      "description": "Runs the speech models. Built by the engine's makers as a cut-down ('minimal') build for WebAssembly.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) Microsoft Corporation",
+      "purl": "pkg:github/microsoft/onnxruntime@v1.23.2",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/onnxruntime/tree/v1.23.2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Version pinned in scripts/ort-build-common.sh; named throughout the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/onnxruntime.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/moonshine-ai/cpp-annote",
+      "name": "cpp-annote",
+      "version": "as included in Moonshine 0.1.6",
+      "scope": "required",
+      "description": "Tells speakers apart. Blurt does not use this part of the engine.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2026 Useful Sensors, Inc. (dba Moonshine AI)",
+      "purl": "pkg:github/moonshine-ai/cpp-annote",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/moonshine-ai/cpp-annote"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Listed in core/CMakeLists.txt; named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/cpp-annote.txt"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "pkg:huggingface/pyannote/speaker-diarization-community-1",
+      "name": "pyannote speaker-diarization-community-1 (settings and scoring data)",
+      "version": "as included in Moonshine 0.1.6",
+      "scope": "required",
+      "description": "Data for cpp-annote, turned into program code by the engine's makers (core/cpp-annote/src/community1_cpp_annote_embedded.cpp). Blurt does not use it. The licence is as stated in the engine's core/cpp-annote/README.md; the model's own page needs a sign-in and was not read.",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+          }
+        }
+      ],
+      "copyright": "pyannote.ai",
+      "purl": "pkg:huggingface/pyannote/speaker-diarization-community-1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://huggingface.co/pyannote/speaker-diarization-community-1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file ('pyannote/speaker-diarization-community-1')."
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "pkg:github/snakers4/silero-vad@b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+      "name": "Silero VAD (voice activity model)",
+      "version": "b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+      "scope": "required",
+      "description": "Tells speech from silence. Converted to ONNX Runtime's own file format by the engine's makers and built into the engine (scripts/generate-silero-vad-data.py).",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2020-present Silero Team",
+      "purl": "pkg:github/snakers4/silero-vad@b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/snakers4/silero-vad/tree/b163605b3f44c3aadf28f97b125a2f7c461e9a7f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "core/silero-vad-model-data.h; named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/silero-vad.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:gitlab/libeigen/eigen@3.4.0",
+      "name": "Eigen",
+      "version": "3.4.0",
+      "scope": "required",
+      "description": "Matrix arithmetic for cpp-annote. The engine's makers include only the files under MPL-2.0. The source code is at the address given here and at https://gitlab.com/libeigen/eigen.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "copyright": "The Eigen authors; each source file names its own (among them Gael Guennebaud and Benoit Jacob)",
+      "purl": "pkg:gitlab/libeigen/eigen@3.4.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/moonshine-ai/moonshine/tree/v0.1.6/core/third-party/Eigen"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Listed in core/CMakeLists.txt (EIGEN_MPL2_ONLY)."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/MPL-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/csukuangfj/kaldi-native-fbank@v1.22.3",
+      "name": "kaldi-native-fbank",
+      "version": "1.22.3",
+      "scope": "required",
+      "description": "Turns sound into the numbers a model reads, for cpp-annote. It has no NOTICE file.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2022 Xiaomi Corporation (authors: Fangjun Kuang), and the other authors named in its source files",
+      "purl": "pkg:github/csukuangfj/kaldi-native-fbank@v1.22.3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/csukuangfj/kaldi-native-fbank/tree/v1.22.3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Listed in core/CMakeLists.txt."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/Apache-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/mborgerding/kissfft@febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+      "name": "KISS FFT",
+      "version": "131.1.0",
+      "scope": "required",
+      "description": "Splits sound into its frequencies, for kaldi-native-fbank.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2003-2010 Mark Borgerding. All rights reserved.",
+      "purl": "pkg:github/mborgerding/kissfft@febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mborgerding/kissfft/tree/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Listed in core/CMakeLists.txt."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/kissfft.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/nlohmann/json@v3.11.3",
+      "name": "JSON for Modern C++ (nlohmann/json)",
+      "version": "3.11.3",
+      "scope": "required",
+      "description": "Reads settings files. Used by the engine and by ONNX Runtime.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2013-2022 Niels Lohmann",
+      "purl": "pkg:github/nlohmann/json@v3.11.3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nlohmann/json/tree/v3.11.3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "core/third-party/nlohmann; the version number is in names found in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/nlohmann-json.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/nemtrif/utfcpp",
+      "name": "UTF8-CPP",
+      "version": "as included in Moonshine 0.1.6",
+      "scope": "required",
+      "description": "Handles text with letters outside plain English.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2006 Nemanja Trifunovic; Copyright 2018 Nemanja Trifunovic",
+      "purl": "pkg:github/nemtrif/utfcpp",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nemtrif/utfcpp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "core/third-party/utf-8, listed in core/CMakeLists.txt."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/BSL-1.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/juliastrings/utf8proc@v2.9.0",
+      "name": "utf8proc",
+      "version": "2.9.0",
+      "scope": "required",
+      "description": "Knows the letters of all languages, for the engine's text-to-speech part, which Blurt does not use.",
+      "licenses": [
+        {
+          "expression": "MIT AND Unicode-DFS-2015"
+        }
+      ],
+      "copyright": "Copyright (c) 2014-2021 by Steven G. Johnson, Jiahao Chen, Tony Kelman, Jonas Fonseca, and other contributors listed in the git history; Copyright (c) 2009, 2013 Public Software Group e. V., Berlin, Germany; Unicode data: Copyright (c) 1991-2007 Unicode, Inc.",
+      "purl": "pkg:github/juliastrings/utf8proc@v2.9.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/JuliaStrings/utf8proc/tree/v2.9.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "core/third-party/utf8proc, linked in core/CMakeLists.txt."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/utf8proc.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/emscripten-core/emscripten@4.0.8",
+      "name": "Emscripten (its script and its basic library code)",
+      "version": "4.0.8",
+      "scope": "required",
+      "description": "The tool that turned the engine's C++ into WebAssembly. It wrote the loader script (moonshine.mjs) and put its own basic library code into the engine; that code includes the two entries below.",
+      "licenses": [
+        {
+          "expression": "MIT OR NCSA"
+        }
+      ],
+      "copyright": "Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file.",
+      "purl": "pkg:github/emscripten-core/emscripten@4.0.8",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/emscripten-core/emscripten/tree/4.0.8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "The engine's README names this version; its folder names are in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/emscripten.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "blurt:musl",
+      "name": "musl libc (as included in Emscripten 4.0.8)",
+      "version": "as included in Emscripten 4.0.8",
+      "scope": "required",
+      "description": "The standard C library.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright © 2005-2020 Rich Felker, et al.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/emscripten-core/emscripten/tree/4.0.8/system/lib/libc/musl"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Emscripten builds every program with it; not checked in the file itself."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/musl.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "blurt:llvm-runtime",
+      "name": "LLVM libc++, libc++abi and compiler-rt (as included in Emscripten 4.0.8)",
+      "version": "as included in Emscripten 4.0.8",
+      "scope": "required",
+      "description": "The standard C++ library and compiler support code.",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 WITH LLVM-exception"
+        }
+      ],
+      "copyright": "The LLVM project's contributors; older parts: Copyright (c) 2009-2019 by the contributors listed in CREDITS.TXT",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/emscripten-core/emscripten/tree/4.0.8/system/lib"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "libc++abi's folder name is in the file; the other two are built into every C++ program by Emscripten."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/llvm.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/abseil/abseil-cpp@20250512.0",
+      "name": "Abseil",
+      "version": "20250512.0",
+      "scope": "required",
+      "description": "It has no NOTICE file.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "The Abseil Authors",
+      "purl": "pkg:github/abseil/abseil-cpp@20250512.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/abseil/abseil-cpp/tree/20250512.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/Apache-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/protocolbuffers/protobuf@v21.12",
+      "name": "Protocol Buffers",
+      "version": "21.12",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "copyright": "Copyright 2008 Google Inc. All rights reserved.",
+      "purl": "pkg:github/protocolbuffers/protobuf@v21.12",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/protocolbuffers/protobuf/tree/v21.12"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/protobuf.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/google/flatbuffers@v23.5.26",
+      "name": "FlatBuffers",
+      "version": "23.5.26",
+      "scope": "required",
+      "description": "Reads the model files. It has no NOTICE file.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2014 Google Inc. All rights reserved.",
+      "purl": "pkg:github/google/flatbuffers@v23.5.26",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/google/flatbuffers/tree/v23.5.26"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "ONNX Runtime's list; the model files are in this format."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/Apache-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/microsoft/gsl@v4.0.0",
+      "name": "Microsoft GSL (Guidelines Support Library)",
+      "version": "4.0.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2015 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:github/microsoft/gsl@v4.0.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/GSL/tree/v4.0.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/gsl.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/dcleblanc/safeint@3.0.28",
+      "name": "SafeInt",
+      "version": "3.0.28",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2018 Microsoft",
+      "purl": "pkg:github/dcleblanc/safeint@3.0.28",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/dcleblanc/SafeInt/tree/3.0.28"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/safeint.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/eigen-mirror/eigen@1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+      "name": "Eigen (ONNX Runtime's copy)",
+      "version": "1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+      "scope": "required",
+      "description": "ONNX Runtime uses it to spread work over processor threads. The source code is at the address given here.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "copyright": "The Eigen authors; each source file names its own",
+      "purl": "pkg:github/eigen-mirror/eigen@1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/eigen-mirror/eigen/tree/1d8b82b0740839c0de7f1242a3585e3390ff5f33"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/MPL-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/onnx/onnx@v1.18.0",
+      "name": "ONNX",
+      "version": "1.18.0",
+      "scope": "required",
+      "description": "It has no NOTICE file.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "ONNX Project Contributors",
+      "purl": "pkg:github/onnx/onnx@v1.18.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/onnx/onnx/tree/v1.18.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "Named in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/Apache-2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/howardhinnant/date@v3.0.1",
+      "name": "date (Howard Hinnant)",
+      "version": "3.0.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Howard Hinnant and the other authors named in its source files",
+      "purl": "pkg:github/howardhinnant/date@v3.0.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/HowardHinnant/date/tree/v3.0.1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "ONNX Runtime's list only; not found by name in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/date.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/boostorg/mp11@boost-1.82.0",
+      "name": "Boost.Mp11",
+      "version": "1.82.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2015 Peter Dimov, and the other authors named in its source files",
+      "purl": "pkg:github/boostorg/mp11@boost-1.82.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/boostorg/mp11/tree/boost-1.82.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "ONNX Runtime's list only; not found by name in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/BSL-1.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/google/re2@2024-07-02",
+      "name": "RE2",
+      "version": "2024-07-02",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2009 The RE2 Authors. All rights reserved.",
+      "purl": "pkg:github/google/re2@2024-07-02",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/google/re2/tree/2024-07-02"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "part of ONNX Runtime, which is compiled into the speech engine"
+        },
+        {
+          "name": "blurt:evidence",
+          "value": "ONNX Runtime's list only; not found by name in the file."
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/re2.txt"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "blurt:model:base",
+      "name": "Moonshine v1 Base",
+      "scope": "optional",
+      "description": "The speech models. Not in the extension: each person downloads one from download.moonshine.ai on the settings page (unless the extension was built with --bundle-models). Files, sizes and SHA-256 sums are in models.json.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)",
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "https://github.com/moonshine-ai/moonshine/blob/v0.1.6/LICENSE"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "speech model, downloaded by the person using Blurt"
+        },
+        {
+          "name": "blurt:bytes",
+          "value": "141001190"
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/moonshine.txt"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:base:encoder_model.ort",
+          "name": "encoder_model.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7c66495948d0d08ec1af454cd4b5514862ae6511e94712a60e6d83eaec8dc8cf"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/base-en/quantized/base-en/encoder_model.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:base:decoder_model_merged.ort",
+          "name": "decoder_model_merged.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d9d7b333af34bc552580576ddcf248a1c6c839e0d3b43b09afb9376ed009899d"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/base-en/quantized/base-en/decoder_model_merged.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:base:tokenizer.bin",
+          "name": "tokenizer.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/base-en/quantized/base-en/tokenizer.bin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "blurt:model:medium-streaming",
+      "name": "Moonshine v2 Medium Streaming",
+      "scope": "optional",
+      "description": "The speech models. Not in the extension: each person downloads one from download.moonshine.ai on the settings page (unless the extension was built with --bundle-models). Files, sizes and SHA-256 sums are in models.json.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)",
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "https://github.com/moonshine-ai/moonshine/blob/v0.1.6/LICENSE"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "speech model, downloaded by the person using Blurt"
+        },
+        {
+          "name": "blurt:bytes",
+          "value": "304690919"
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/moonshine.txt"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:adapter.ort",
+          "name": "adapter.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3f2a287def57cc094367a0eec3c4f5fc36a32ec420e86764b696920991b20281"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/adapter.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:cross_kv.ort",
+          "name": "cross_kv.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "642f6e21cd305be79342207c6f9e6b681d469d55bc48c72b27b84846fb71fd1e"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/cross_kv.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:decoder_kv.ort",
+          "name": "decoder_kv.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "193bb366492b74fc4ad338c6778e8d8eb916aaa11b5aa264f9057f4db7759486"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/decoder_kv.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:encoder.ort",
+          "name": "encoder.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "12915e76ebac7dd287c5ea63965d06103a53ba1ce242a4a34f318f3958c60c37"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/encoder.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:frontend.ort",
+          "name": "frontend.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "100a4cbc1e96f4f5586330ff60d5f6240813dbb399a0b9c6a187a9491ab716cc"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/frontend.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:streaming_config.json",
+          "name": "streaming_config.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "28e83b7a28e91472692a035e0dae3116422ae43aeb2bef5ed822c44ce89b88af"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/streaming_config.json"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:medium-streaming:tokenizer.bin",
+          "name": "tokenizer.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/medium-streaming-en/quantized_26_07_30/tokenizer.bin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "blurt:model:small-streaming",
+      "name": "Moonshine v2 Small Streaming",
+      "scope": "optional",
+      "description": "The speech models. Not in the extension: each person downloads one from download.moonshine.ai on the settings page (unless the extension was built with --bundle-models). Files, sizes and SHA-256 sums are in models.json.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)",
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "https://github.com/moonshine-ai/moonshine/blob/v0.1.6/LICENSE"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "speech model, downloaded by the person using Blurt"
+        },
+        {
+          "name": "blurt:bytes",
+          "value": "165489086"
+        },
+        {
+          "name": "blurt:license-file",
+          "value": "third-party/licenses/moonshine.txt"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:adapter.ort",
+          "name": "adapter.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c665f742364febad597cc9ac1e0b341ffbee0e24a1466e2f3bde95e6e4771762"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/adapter.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:cross_kv.ort",
+          "name": "cross_kv.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e2d3417144e9514055ebfefe8dcc4c0a55a55adcb8530435844c75c53e352bf6"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/cross_kv.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:decoder_kv.ort",
+          "name": "decoder_kv.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1a05465b1dd955858dfcbee039c0020fb5dd982b0f5094c34e61735d518d771b"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/decoder_kv.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:encoder.ort",
+          "name": "encoder.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2d4d973e91e8aca08c51e7e7efa28a46ab265b63d809d5294d18b86bcd85b993"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/encoder.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:frontend.ort",
+          "name": "frontend.ort",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d1be8145bc9ef3e8625bb7bcb7a5b2930eeb828c91d6c1897bc215d7de6f2b93"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/frontend.ort"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:streaming_config.json",
+          "name": "streaming_config.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "26f02b6afb22d60871a5efd85c3d38e569cc0ddb6c5eb6e93d3260152ae8a47a"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/streaming_config.json"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "blurt:model:small-streaming:tokenizer.bin",
+          "name": "tokenizer.bin",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "distribution",
+              "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_07_30/tokenizer.bin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/nodejs/node@v26.15.1",
+      "name": "Node.js",
+      "version": "26.15.1",
+      "scope": "excluded",
+      "description": "Runs the build, the tests and the evaluation. Node.js contains further parts under their own licences; see its LICENSE file.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/nodejs/node@v26.15.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/nodejs/node"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "tool on the developer's computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/npm@11.21.3",
+      "name": "npm",
+      "version": "11.21.3",
+      "scope": "excluded",
+      "description": "Fetches the packages in package-lock.json.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Artistic-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/npm@11.21.3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/npm/cli"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "tool on the developer's computer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/web-ext",
+      "name": "web-ext",
+      "version": "whichever version npx fetches",
+      "scope": "excluded",
+      "description": "Mozilla's tool for signing the Firefox add-on. Only needed for signing; fetched by npx when the command in the README is run.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/web-ext",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/mozilla/web-ext"
+        }
+      ],
+      "properties": [
+        {
+          "name": "blurt:use",
+          "value": "tool on the developer's computer"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:github/matrx2000/blurt@0.1.0",
+      "dependsOn": [
+        "blurt:model:base",
+        "blurt:model:medium-streaming",
+        "blurt:model:small-streaming",
+        "pkg:github/nodejs/node@v26.15.1",
+        "pkg:npm/%40moonshine-ai/moonshine-wasm@0.1.6",
+        "pkg:npm/%40types/node@26.6.12",
+        "pkg:npm/npm@11.21.3",
+        "pkg:npm/typescript@7.1.2",
+        "pkg:npm/vite@8.4.6",
+        "pkg:npm/web-ext"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40moonshine-ai/moonshine-wasm@0.1.6",
+      "dependsOn": [
+        "pkg:github/csukuangfj/kaldi-native-fbank@v1.22.3",
+        "pkg:github/emscripten-core/emscripten@4.0.8",
+        "pkg:github/juliastrings/utf8proc@v2.9.0",
+        "pkg:github/mborgerding/kissfft@febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+        "pkg:github/microsoft/onnxruntime@v1.23.2",
+        "pkg:github/moonshine-ai/cpp-annote",
+        "pkg:github/nemtrif/utfcpp",
+        "pkg:github/nlohmann/json@v3.11.3",
+        "pkg:github/snakers4/silero-vad@b163605b3f44c3aadf28f97b125a2f7c461e9a7f",
+        "pkg:gitlab/libeigen/eigen@3.4.0",
+        "pkg:huggingface/pyannote/speaker-diarization-community-1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.6.0",
+      "dependsOn": [
+        "pkg:npm/%40oxc-project/types@0.164.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40types/node@26.6.12",
+      "dependsOn": [
+        "pkg:npm/undici-types@8.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/lightningcss@1.33.0",
+      "dependsOn": [
+        "pkg:npm/detect-libc@2.1.2",
+        "pkg:npm/lightningcss-android-arm64@1.33.0",
+        "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+        "pkg:npm/lightningcss-darwin-x64@1.33.0",
+        "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+        "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+        "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+        "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+        "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+        "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+        "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+        "pkg:npm/lightningcss-win32-x64-msvc@1.33.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/postcss@8.5.35",
+      "dependsOn": [
+        "pkg:npm/nanoid@3.3.20",
+        "pkg:npm/picocolors@1.1.1",
+        "pkg:npm/source-map-js@1.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/rolldown@1.6.0",
+      "dependsOn": [
+        "pkg:npm/%40oxc-project/types@0.164.0",
+        "pkg:npm/%40rolldown/binding-android-arm-eabi@1.6.0",
+        "pkg:npm/%40rolldown/binding-android-arm64@1.6.0",
+        "pkg:npm/%40rolldown/binding-darwin-arm64@1.6.0",
+        "pkg:npm/%40rolldown/binding-darwin-x64@1.6.0",
+        "pkg:npm/%40rolldown/binding-freebsd-x64@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.6.0",
+        "pkg:npm/%40rolldown/binding-linux-x64-musl@1.6.0",
+        "pkg:npm/%40rolldown/binding-openharmony-arm64@1.6.0",
+        "pkg:npm/%40rolldown/binding-wasm32-wasi@1.6.0",
+        "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.6.0",
+        "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.6.0",
+        "pkg:npm/%40rolldown/pluginutils@1.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/tinyglobby@0.2.17",
+      "dependsOn": [
+        "pkg:npm/fdir@6.5.0",
+        "pkg:npm/picomatch@4.0.7"
+      ]
+    },
+    {
+      "ref": "pkg:npm/typescript@7.1.2",
+      "dependsOn": [
+        "pkg:npm/%40typescript/typescript-aix-ppc64@7.1.2",
+        "pkg:npm/%40typescript/typescript-android-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-darwin-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-darwin-x64@7.1.2",
+        "pkg:npm/%40typescript/typescript-freebsd-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-freebsd-x64@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-arm@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-loong64@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-mips64el@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-ppc64@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-riscv64@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-s390x@7.1.2",
+        "pkg:npm/%40typescript/typescript-linux-x64@7.1.2",
+        "pkg:npm/%40typescript/typescript-netbsd-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-netbsd-x64@7.1.2",
+        "pkg:npm/%40typescript/typescript-openbsd-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-openbsd-x64@7.1.2",
+        "pkg:npm/%40typescript/typescript-sunos-x64@7.1.2",
+        "pkg:npm/%40typescript/typescript-win32-arm64@7.1.2",
+        "pkg:npm/%40typescript/typescript-win32-x64@7.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/vite@8.4.6",
+      "dependsOn": [
+        "pkg:npm/fsevents@2.3.3",
+        "pkg:npm/lightningcss@1.33.0",
+        "pkg:npm/napi-windows-process-start-time@0.1.0",
+        "pkg:npm/picomatch@4.0.7",
+        "pkg:npm/postcss@8.5.35",
+        "pkg:npm/rolldown@1.6.0",
+        "pkg:npm/tinyglobby@0.2.17"
+      ]
+    },
+    {
+      "ref": "pkg:github/microsoft/onnxruntime@v1.23.2",
+      "dependsOn": [
+        "pkg:github/abseil/abseil-cpp@20250512.0",
+        "pkg:github/boostorg/mp11@boost-1.82.0",
+        "pkg:github/dcleblanc/safeint@3.0.28",
+        "pkg:github/eigen-mirror/eigen@1d8b82b0740839c0de7f1242a3585e3390ff5f33",
+        "pkg:github/google/flatbuffers@v23.5.26",
+        "pkg:github/google/re2@2024-07-02",
+        "pkg:github/howardhinnant/date@v3.0.1",
+        "pkg:github/microsoft/gsl@v4.0.0",
+        "pkg:github/onnx/onnx@v1.18.0",
+        "pkg:github/protocolbuffers/protobuf@v21.12"
+      ]
+    },
+    {
+      "ref": "pkg:github/emscripten-core/emscripten@4.0.8",
+      "dependsOn": [
+        "blurt:llvm-runtime",
+        "blurt:musl"
+      ]
+    }
+  ]
+}
